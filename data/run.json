@@ -1,7 +1,7 @@
 {
  "v": "flatland-proof-run/1",
  "sealed": "ce36a533802d87002b1ae524dd34c4d39da731ad5d9178435ec5c8c792e5a2d8",
- "seal": "3485d055f915e11014f5da323e4966a701d688a45e27ae125c3b881cb7824d89",
+ "seal": "a825989a3a020609b4733ab6baf0d43d006e826573cc5bf4d727733f5f830366",
  "conf": {
   "seed": 1592639710,
   "trainSeed": 1592639710,
@@ -4751,5 +4751,5 @@
    "says": "this measurement cannot tell its claim from a rival or a control"
   }
  ],
- "elapsedSeconds": 518
+ "elapsedSeconds": 497
 }

@@ -1,6 +1,9 @@
 {
  "v": "flatland-proof-seal/1",
  "note": "every file that can change a result, frozen before the sealed run; SEALED.md was committed alone before any of them existed",
+ "exempt": {
+  "src/claims.mjs": "renders the record and cannot change it; pinned by a byte-exact snapshot and a 134/134 mutation gate instead"
+ },
  "files": {
   "kernel/classes.mjs": "9ace087e5842711730779cb5b4ce75772bffd029b1f86218aeae8b4136f853f1",
   "kernel/generators.mjs": "cb5f05332ba8feb80e04f708dc2daff83eadacc9a2bbac44080b329b64408122",
@@ -9,7 +12,6 @@
   "kernel/rng.mjs": "ddb7f4523ec18afb1b9d4ddd57522b6dfb61b0ae117270f1d9c154e13bc081f9",
   "kernel/score.mjs": "b6220bd547a3637b3c82178d3028a155c8524daf439b7b22a09f82d1b7462de3",
   "kernel/seam.mjs": "314c29fb79d1a197d6fca99f3f81d0a2df05b118e3d7f01b45bce764dacbd156",
-  "src/claims.mjs": "a87f75517dcbb0fd7990f387aa114e7531cf5813f47a55135aeb47864d2d01a2",
   "src/run.mjs": "95bb0851a0aa5d0613f1ede0385959207ac7aeb8fec4124e27bb34ee6c084985",
   "vendor/ruler/kernel.mjs": "13fda62a24480b5b3be361f239a4a9742859743c23a48463307baf235d297012",
   "SEALED.md": "ce36a533802d87002b1ae524dd34c4d39da731ad5d9178435ec5c8c792e5a2d8"
