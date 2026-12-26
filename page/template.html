@@ -96,6 +96,7 @@ table.t td.div{color:var(--rd)}
       <p>Your file is read in the tab. Nothing is uploaded, there is no account, and the kernel makes no network call of any kind.</p>
       <p>A verdict on your data is not the sealed result. The sealed result below used objects whose hidden parameter was known in advance; on your file the truth is unknown, so the null is the only check there is.</p>
       <p>The page runs fewer gradient steps than the sealed run by default, so a figure from the page can differ from the recorded one. Raise the step count to match it.</p>
+      <p>The same machine gives the same bits every time. Across machines the long runs drift a little, because no engine rounds tanh and cosine correctly in the last bit and 240,000 steps compound it. The gate prints the drift it measured.</p>
     </div></details>
   </div>
 </section>

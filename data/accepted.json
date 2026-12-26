@@ -1,0 +1,12 @@
+[
+ {
+  "path": ".github/workflows/gate.yml",
+  "primitive": "git-sha1",
+  "why": "GitHub can pin an Action only by its commit id, which is git's hash: hardened against collisions, and the strongest pin GitHub offers. The pin here names one exact commit of the quantum gate, never a moving tag. Move to a content-hash pin the day GitHub supports one."
+ },
+ {
+  "path": "vendor/seam/farend.mjs",
+  "primitive": "ed25519",
+  "why": "This is the FAR END of the seam, vendored byte for byte from dsi-bridge and pinned by SHA-256 in vendor/seam/SOURCE.json, so that this build's own receipt is re-checked by something written apart from the sender. Only its `receive` and `identityText` are used here: nothing in this build calls `sign` or `newKey`, and no signature this repository produces or trusts rests on Ed25519 - the receipt's identity is a SHA-256 over what is claimed and where from. The signing half is carried so the vendored copy stays byte-identical to its source, which is the whole point of vendoring it. Migrating it to ML-DSA-65 is dsi-bridge's job, where the code lives and where it is mutation-gated; changing it here would break the pin and the independence the vendoring exists for."
+ }
+]
