@@ -173,6 +173,9 @@ export function claimStack(run) {
 export function reds(run) {
   const bs = run.conf && Array.isArray(run.conf.budgets) && run.conf.budgets.length ? run.conf.budgets : [];
   const S = topBudget(run), small = bs.length ? Math.min(...bs) : 4;
+  const t = run.thresholds || {};
+  if (!real(run).length) return '<p class="out">no reds in this run</p>';
+  const g = (id) => (run.generators || []).find((x) => x.id === id) || { budgets: {}, recovery: {}, oracle: {} };
   const sph = (run.generators || []).find((x) => x.id === 'SPHERE') || { budgets: {} };
   const list = [
     ['R1', 'The sphere proves nothing on its own',
@@ -180,9 +183,13 @@ export function reds(run) {
      'The sphere\u2019s hidden value enters as a pure amplitude, and an output scale is the right structure for an amplitude. Predicted before the run, and it held.',
      'Keep it on the page as the worked example of why one generator is never enough.'],
     ['R2', 'The advantage collapses when the data does',
-     `At ${small} training slices the advantage over the best plausible control falls to ${times(at((run.generators || []).find((x) => x.id === 'TORUS') || { budgets: {} }, small).advantageOverBestPlausible)} on RING, and on HELIX the control wins outright.`,
+     `At ${small} training slices the advantage over the best plausible control falls to ${times(at(g('TORUS'), small).advantageOverBestPlausible)} on RING, and on HELIX the control wins outright.`,
      'Positing a coordinate costs a parameter per slice, and with four slices there is not enough signal to learn the shared shape the coordinate is read against. The shared shape is the bottleneck, not the coordinate.',
      'Next round: share the shape across generators, or regularise the coordinate (a bottleneck, a sparsity prior, an information penalty) so it pays for itself from less.'],
+    ['R4', 'The recovered coordinate does not track the true hidden value on the circular objects',
+     `Rank correlation ${n2(Math.abs((g('TORUS').recovery || {}).spearmanSigned || 0))} on RING, ${n2(Math.abs((g('HELIX').recovery || {}).spearmanSigned || 0))} on HELIX and ${n2(Math.abs((g('PRODUCT').recovery || {}).spearmanSigned || 0))} on PRODUCT, against a sealed floor of ${n2(t.recover)} \u2014 while the held-out error is excellent and the winding, the pitch and the factorisation all come back right.`,
+     `A real scalar cannot cover a circle without a cut, so the learner does not recover the true angle: it finds its own parameterisation of the same arc. On RING that parameterisation is BETTER than the truth \u2014 the learner reached ${n2(one(g('TORUS'), S, 'HIDDEN-AXIS').nmse)} while the oracle, handed the true angle, reached ${n2((g('TORUS').oracle || {}).nmse)}.`,
+     'Next round: score recovery with a statistic that is invariant to reparameterisation as the PRIMARY, and give the coordinate a circular representation wherever the hidden axis is one.'],
     ['R5', 'The long runs do not reproduce bit for bit across machines',
      'At the smallest budget a stranger\u2019s runner returned the held-out error 2.49% from the recorded value, the gain 6.89% and the slice-only error 5.06%. The short-run pins hold to twelve decimal places on that same runner, so the arithmetic is identical.',
      'tanh, cosine, exp and log are not required to be correctly rounded, and no engine rounds them all correctly. A last-bit difference compounds over 240,000 gradient steps, and it compounds most at the smallest budget, where the network is barely trained and the error surface is nearly flat.',

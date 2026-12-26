@@ -1,7 +1,7 @@
 {
  "witness": "v0.6",
- "total": 417,
- "killed": 359,
+ "total": 425,
+ "killed": 367,
  "clean": true,
  "files": {
   "kernel/generators.mjs": {
@@ -41,8 +41,8 @@
    "clean": true
   },
   "src/claims.mjs": {
-   "total": 134,
-   "killed": 134,
+   "total": 142,
+   "killed": 142,
    "ignored": 0,
    "clean": true
   },
