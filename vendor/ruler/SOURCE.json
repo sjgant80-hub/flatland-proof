@@ -1,0 +1,8 @@
+{
+ "from": "https://github.com/sjgant80-hub/konomi-ruler",
+ "file": "kernel.mjs",
+ "sha256": "13fda62a24480b5b3be361f239a4a9742859743c23a48463307baf235d297012",
+ "vendored": "2026-12-26",
+ "why": "every headline number in this build is ruled by it; vendored so the page and CI run the same bytes",
+ "note": "bytes are konomi-ruler/kernel.mjs with CRLF normalised to LF, nothing else"
+}

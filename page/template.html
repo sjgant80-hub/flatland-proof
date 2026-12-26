@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flatland Proof</title>
+<meta name="description" content="Load your own grouped measurements, fit two matched learners on your machine — one allowed to posit a coordinate you cannot observe, one not — and read the verdict beside the null, with a receipt anyone can re-run from the seed.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+.runbox{display:grid;gap:14px}
+.runbox .field{display:grid;gap:6px}
+.runbox label{font:600 13px/1.3 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.02em;color:var(--ink-2)}
+.runbox input[type=file],.runbox select,.runbox input[type=text],.runbox input[type=number]{background:#06111a;border:1px solid #16303f;border-radius:10px;padding:10px 12px;color:var(--ink);font:500 14px/1.3 'Hanken Grotesk',system-ui,sans-serif;width:100%}
+.bar{height:8px;border-radius:99px;background:#0b1a24;overflow:hidden;border:1px solid #16303f}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),#7df0da);width:0;transition:width .25s}
+.bigscore{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bigscore b{font:800 58px/1 'Fraunces',Georgia,serif;color:var(--cy);letter-spacing:-.02em}
+.bigscore b.no{color:var(--rd)}
+.bigscore span{font:600 14px/1.4 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink-2);max-width:46ch}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font:500 14px/1.6 'JetBrains Mono',ui-monospace,monospace}
+.kv i{font-style:normal;color:var(--ink-2)}
+.kv b{font-weight:700;color:var(--ink)}
+table.t{width:100%;border-collapse:collapse;font:500 12.5px/1.5 'JetBrains Mono',ui-monospace,monospace}
+table.t th,table.t td{text-align:right;padding:5px 8px;border-bottom:1px solid #112532;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t thead th{color:var(--ink-2);font-weight:600;border-bottom:1px solid #1d3d50}
+table.t td.win{color:var(--cy)}
+table.t td.div{color:var(--rd)}
+.scroll{overflow-x:auto}
+.verdict{display:inline-block;padding:2px 9px;border-radius:99px;font:700 11px/1.7 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.verdict.ok{background:rgba(73,232,200,.14);color:var(--cy)}
+.verdict.no{background:rgba(255,107,107,.14);color:var(--rd)}
+.verdict.pend{background:rgba(255,207,106,.14);color:var(--gd)}
+.steps{display:grid;gap:10px;counter-reset:s;padding:0;margin:0}
+.steps li{list-style:none;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:99px;background:#0b1a24;border:1px solid #1d3d50;color:var(--cy);font:700 12px/1 'JetBrains Mono',monospace}
+.flow{display:grid;gap:8px}
+.flow .n{border:1px solid #16303f;border-radius:10px;padding:10px 12px;background:#06111a;font:500 13px/1.45 'Hanken Grotesk',system-ui,sans-serif}
+.flow .n b{color:var(--cy);font-family:'JetBrains Mono',monospace;font-size:12px}
+.flow .ar{text-align:center;color:#2b5468;font:700 14px/1 monospace}
+.nullbox{border:1px solid var(--gd);border-radius:12px;padding:12px 14px;background:rgba(255,207,106,.05)}
+.nullbox h4{margin:0 0 6px;font:700 13px/1.3 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gd)}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one sealed claim of this build: cyan when it held, red when it was refuted."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions &middot; Flatland Proof</p>
+    <h1>Is something you <em>cannot measure</em> driving your data?</h1>
+    <p class="sub">Load your own grouped measurements. Two learners, the same network to the weight, fit them here: one may posit a coordinate you never observed, one may not. You get the verdict, the recovered value, and the same test on your data with its structure destroyed.</p>
+    <div class="cta"><a class="btn primary" href="#run">Run it on your data &rarr;</a><a class="btn ghost" href="#result">The sealed result</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="run">
+  <div class="wrap">
+    <p class="eyebrow">The glass</p>
+    <h2 class="claim reveal">Your file. Your machine. <b>And the same test on your data with its structure destroyed.</b></h2>
+    <div class="two">
+      <div class="glass runbox">
+        <h3>1 &middot; Load your measurements</h3>
+        <div class="field"><label for="file">A CSV, TSV or JSONL. Rows that belong together &mdash; one run, one sensor, one interval &mdash; share a group value.</label><input id="file" type="file" accept=".csv,.tsv,.jsonl,.txt,.json"></div>
+        <div class="row"><button id="demo" class="btn ghost" type="button">Or load a worked example</button></div>
+        <p class="out" id="loadOut" aria-live="polite">No file yet.</p>
+      </div>
+      <div class="glass runbox">
+        <h3>2 &middot; Name the columns</h3>
+        <div class="field"><label for="target">The value to predict</label><select id="target"><option value="">load a file first</option></select></div>
+        <div class="field"><label for="group">The column that says which rows belong together</label><select id="group"><option value="">none &mdash; cut the rows into blocks</option></select></div>
+        <div class="field"><label for="block">Rows per block, when there is no group column</label><input id="block" type="number" value="24" min="4" max="500" step="1"></div>
+      </div>
+      <div class="glass runbox">
+        <h3>3 &middot; Fit both learners</h3>
+        <div class="field"><label for="steps">Gradient steps each. The sealed run uses 240,000; the page defaults lower so it finishes in a tab.</label><input id="steps" type="number" value="60000" min="2000" max="400000" step="1000"></div>
+        <div class="row"><button id="go" class="btn primary" type="button">Fit both, then run the null</button></div>
+        <div class="bar"><i id="prog"></i></div>
+        <p class="out" id="runOut" aria-live="polite">Press the button.</p>
+      </div>
+      <div class="glass runbox">
+        <h3>4 &middot; Your verdict</h3>
+        <div class="bigscore"><b id="score">&mdash;</b><span id="scoreNote">Nothing measured yet on your file.</span></div>
+        <div class="kv" id="yourKV"><i>held-out error, one free coordinate</i><b>&mdash;</b><i>held-out error, no coordinate</i><b>&mdash;</b></div>
+        <div class="nullbox"><h4>The null, on your own data</h4><p class="out" id="yourNull">Not run yet. Your slices get shuffled and the same learner is fitted again: if it still reports a coordinate, your result is void.</p></div>
+        <h3>5 &middot; Export the receipt</h3>
+        <div class="row"><button id="export" class="btn ghost" type="button">Download the receipt</button><button id="copy" class="btn ghost" type="button">Copy it</button></div>
+        <p class="out" id="expOut" aria-live="polite">Fit something first.</p>
+      </div>
+    </div>
+    <details class="honest reveal"><summary>What a verdict on your own file does and does not say</summary><div class="in">
+      <p>The method needs grouped rows. If nothing is genuinely shared inside a group, there is no hidden coordinate to find and the honest answer is the one it gives: none.</p>
+      <p>Your file is read in the tab. Nothing is uploaded, there is no account, and the kernel makes no network call of any kind.</p>
+      <p>A verdict on your data is not the sealed result. The sealed result below used objects whose hidden parameter was known in advance; on your file the truth is unknown, so the null is the only check there is.</p>
+      <p>The page runs fewer gradient steps than the sealed run by default, so a figure from the page can differ from the recorded one. Raise the step count to match it.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="eyebrow">The sealed result</p>
+    <h2 class="claim reveal" id="headline">Sealing now.</h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad" id="nullsec">
+  <div class="wrap">
+    <p class="eyebrow">The kill condition</p>
+    <h2 class="claim reveal">A learner that always finds a hidden dimension <b>has found nothing.</b></h2>
+    <details class="honest reveal" open><summary>The same learner, on two kinds of data that have no hidden coordinate at all</summary><div class="in">
+      <p>FLAT is the same shape every slice, with independent noise and nothing shared. SHUFFLED is the sphere's own points with slice membership permuted: identical marginals, no structure. The learner is fitted exactly as on the real objects, and the gain is what fitting one free value on six context points buys on the eighteen held out.</p>
+      <div class="scroll" id="nullTable">Sealing now.</div>
+      <p class="out" id="nullOut">Sealing now.</p>
+      <p>This threshold was written down, in these words, before the first number existed: if the coordinate learner reports an axis on FLAT or on SHUFFLED, the result is void regardless of how well it did on the real objects.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="learners">
+  <div class="wrap">
+    <p class="eyebrow">Matched, not merely similar</p>
+    <h2 class="claim reveal">Every learner here is <b>the same network, to the weight.</b></h2>
+    <details class="honest reveal" open><summary>Why the counts are equal by construction, and what the controls are</summary><div class="in">
+      <p>Each learner takes five inputs: the two observable coordinates and three slots. The slots are the whole difference. One learner leaves all three at zero. One is given a free value in the first slot, per slice, which it may use as a coordinate. The controls get the same free value at the output, as a scale or an offset, fitted to its exact optimum. A slot fed a constant adds nothing a bias cannot already add, so nothing here has more capacity than anything else.</p>
+      <div class="scroll" id="learnerTable">Sealing now.</div>
+      <p class="out" id="learnerOut">Sealing now.</p>
+      <p>The absurd control predicts the training mean. On its own it is no bar, which is why three plausible controls sit above it and one of them gets a larger adaptation budget than the coordinate learner does.</p>
+      <p>The oracle is not a learner here. It is the same network handed the object's own hidden value, and it is the ceiling the others are read against &mdash; except where it is not, which is reported rather than smoothed over.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="recovery">
+  <div class="wrap">
+    <p class="eyebrow">What came back</p>
+    <h2 class="claim reveal">The radius, the winding, the pitch, the factor count &mdash; <b>against what they really are.</b></h2>
+    <details class="honest reveal" open><summary>Each object's own parameter, recovered from the slices alone</summary><div class="in">
+      <p>The hidden axis has no unit of its own, so thirty calibration slices disclose their hidden value to fix the scale. Nothing about the radius, the winding or the pitch is ever disclosed: those come out of the learner's own geometry on a hundred and twenty slices it never trained on.</p>
+      <div class="scroll" id="recoveryTable">Sealing now.</div>
+      <p class="out" id="recoveryOut">Sealing now.</p>
+      <p>A sphere's slice is symmetric about its equator, so no learner can tell which side a slice came from. That is a property of the sphere, not a failure, and it is why the rank correlation against the signed value reads near zero while the binned recovery against the unsigned one is high.</p>
+    </div></details>
+    <details class="honest reveal"><summary>The advantage as the data shrinks &mdash; where this round failed</summary><div class="in">
+      <p>The claim under test was that positing the axis buys generalisation from less data. It does not. The advantage is largest with the most data and collapses at four training slices, where on one object the control wins outright.</p>
+      <div class="scroll" id="effTable">Sealing now.</div>
+      <p class="out" id="effOut">Sealing now.</p>
+      <p>The named cause is that the coordinate is read against a shared shape, and with four slices there is not enough data to learn that shape. The coordinate is not the bottleneck; the shape is.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="sweep">
+  <div class="wrap">
+    <p class="eyebrow">The property hunt</p>
+    <h2 class="claim reveal">Which measurable property makes a function <b>unrecoverable from its slice?</b></h2>
+    <details class="honest reveal" open><summary>Eight function classes, matched on coefficients and on measured roughness</summary><div class="in">
+      <p>Every class is rescaled until its measured roughness on a fixed grid matches a common target, and every class is built from the same twelve coefficients. Four properties are then measured, not assumed, and correlated with how recoverable each class turned out to be.</p>
+      <div class="scroll" id="sweepTable">Sealing now.</div>
+      <p class="out" id="sweepOut">Sealing now.</p>
+      <p>This is the question the predecessor left open, and this round did not close it.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <p class="eyebrow">Judge it again</p>
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Rule it again.</span></h2>
+    <div class="glass reveal" style="text-align:left"><h3>Every headline figure, through the measurement gate, in this tab</h3><div class="row"><button id="rerule" class="btn primary" type="button">Rule every figure again</button><button id="reseal" class="btn ghost" type="button">Check the seal</button></div><p class="out" id="ruleOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal" open><summary>What each figure came back as, including the ones that did not pass</summary><div class="in">
+      <div class="scroll" id="rulerTable">Sealing now.</div>
+      <p>A figure that did not come back MEASURED is shown here with its verdict and is not called a finding anywhere on this page.</p>
+      <p>The gate checks seven things: that the denominator is the unit of work, that every point is held by its substrate, that the thing did not get worse at its job, that the candidate beats its rivals by a margin fixed beforehand, that it beats a matched plausible control, that the operation does not commute with the path around it, and that the quantity is not true by construction.</p>
+      <p>On its first submission every advantage figure came back as an apparatus fault, because the data budgets were listed from most to least and the gate read the advantage as quality falling across the series. The order was the error. The numbers did not change.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="eyebrow">Sealed first</p>
+    <h2 class="claim reveal">Seven predictions, written down <b>before the first number existed.</b></h2>
+    <details class="honest reveal" open><summary>Each prediction, what it demanded, and what it got</summary><div class="in">
+      <div id="claimStack">Sealing now.</div>
+      <p>Three of them were refuted. They stay on this page, in gold, with the cause named and the fix the next round owes them.</p>
+      <p>The sealed file was committed on its own, before a single kernel existed, so the order is in the repository's history and not in anyone's word for it.</p>
+      <p>No threshold on this page was changed after a number was seen.</p>
+    </div></details>
+    <details class="honest reveal"><summary>The reds this round carries, in full</summary><div class="in">
+      <div id="redsList">Sealing now.</div>
+      <p>A red is fuel only if the next round fixes the cause it names. Each of these carries that cause and the substrate the next round has to change.</p>
+      <p>The predecessor's own mechanism was refuted the same way, by its own null suite, and that refutation is what this round was built from.</p>
+      <p>Nothing here is softened. A refuted prediction is reported as refuted.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="eyebrow">Start here</p>
+    <h2 class="claim reveal">Five steps, <b>about a minute.</b></h2>
+    <details class="honest reveal" open><summary>The five steps, in order</summary><div class="in">
+      <ol class="steps">
+        <li><b>Get your rows grouped.</b> One row per measurement, with a column saying which rows belong together: one run, one sensor, one day, one subject. If the rows already arrive in order, leave the group blank and set a block size instead.</li>
+        <li><b>Load it.</b> Press the file button. Nothing leaves the tab. Press the worked example instead if you want to watch it work first.</li>
+        <li><b>Name the value to predict</b> and the group column. Every other numeric column is used as an input.</li>
+        <li><b>Fit both, then run the null.</b> Two learners with identical networks are fitted, then your slices are shuffled and the coordinate learner is fitted again on the scrambled version.</li>
+        <li><b>Read the verdict beside the null</b>, and export the receipt. The receipt names the seed, every threshold and both numbers, so anyone can run it again and get the same answer.</li>
+      </ol>
+      <p>A file needs at least twelve groups of at least four rows. Below that there is not enough to tell a coordinate from noise, and the reader says so rather than guessing.</p>
+      <p>If your file is refused, the refusal names what is wrong with it in a sentence.</p>
+      <p>There is nothing to install and nothing to configure.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="claim reveal">A flat observer, <b>and the one thing they can still compute.</b></h2>
+    <details class="honest reveal" open><summary>The method, step by step, and the same thing traced from the real run</summary><div class="in">
+      <div class="two">
+        <div class="glass"><h3>The method, step by step</h3>
+          <div class="flow">
+            <div class="n"><b>1</b> An object has one more coordinate than you can observe. You see slices of it. Every point in a slice shares the same hidden value; you are never shown it.</div>
+            <div class="ar">&darr;</div>
+            <div class="n"><b>2</b> Two learners, the same network to the weight. One fits the observable coordinates. One has three extra input slots and may use the first as a coordinate.</div>
+            <div class="ar">&darr;</div>
+            <div class="n"><b>3</b> On a slice neither has seen, six points are context and eighteen are held out. The coordinate learner fits one value on the six; the controls fit a scale or an offset on the same six, at their exact optimum.</div>
+            <div class="ar">&darr;</div>
+            <div class="n"><b>4</b> The gain is what fitting that one value buys on the eighteen. On the real objects it is large. On data with no hidden coordinate it must be nothing, or the whole result is void.</div>
+            <div class="ar">&darr;</div>
+            <div class="n"><b>5</b> The recovered value is then read against the truth, and the object's own parameter comes out of the learner's geometry: the radius from the slice amplitude and the recovered height, the winding and the pitch from how the recovered angle turns.</div>
+          </div>
+        </div>
+        <div class="glass"><h3>Traced from the real run</h3><div class="scroll" id="traceTable">Sealing now.</div><p class="out" id="traceOut">Sealing now.</p></div>
+      </div>
+    </div></details>
+    <details class="honest reveal"><summary>Why a matched plausible control is the whole experiment</summary><div class="in">
+      <p>An absurd control is no bar. A learner beating the training mean proves nothing. So three plausible controls carry the same weights and the same per-slice freedom, and one of them gets more freedom than the coordinate learner does.</p>
+      <p>On the sphere the plausible control wins the argument. A per-slice output scale is exactly the right structure for a hidden value that enters as an amplitude, and the measurement gate returned void on that figure, as predicted before the run.</p>
+      <p>That is the point of a matched control. Without one, the sphere would have read as the strongest result on the page.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="blueprint">
+  <div class="wrap">
+    <p class="eyebrow">The blueprint</p>
+    <h2 class="claim reveal">Organ by organ, <b>all of it on this page.</b></h2>
+    <details class="honest reveal" open><summary>The seven organs this is built from</summary><div class="in">
+      <div class="srow"><div class="d">1</div><div class="nm"><b>The objects</b><span>Seven generators, deterministic from one seed: a sphere with a known radius, a ring with a known winding, a helix with a known pitch, a product of two independent hidden angles, a shared offset that is not a coordinate, and two with no hidden coordinate at all.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>The learners</b><span>One network, 769 weights, eight ways of using three input slots. Adam with a cosine schedule, a fixed step count at every data budget, and a deterministic grid-and-bisection search for the per-slice value, so nothing depends on where a random number landed.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>The seal</b><span>The prediction, the thresholds and the kill condition in one file, committed alone before any kernel existed, and a hash over every file that can change a result. Checked on every push.</span></div></div>
+      <div class="srow"><div class="d">4</div><div class="nm"><b>The measurement gate</b><span>Every headline figure ruled by <a href="https://sjgant80-hub.github.io/konomi-ruler/">the ruler</a>, vendored and pinned by hash. Seven checks, and a figure that does not pass them all is printed with its verdict instead of being called a finding.</span></div></div>
+      <div class="srow"><div class="d">5</div><div class="nm"><b>The receipt</b><span>A record on the published <a href="https://sjgant80-hub.github.io/assertion-store/seam/CONTRACT.md">seam/1 contract</a>, carrying the null beside the headline. This build's tests push it through the far end of that seam, which was written apart from the sender, and check it recomputes the same hash.</span></div></div>
+      <div class="srow"><div class="d">6</div><div class="nm"><b>The reader</b><span>Your file, read in the tab: comma, tab, semicolon or pipe, quoted fields, JSONL objects or arrays, with or without a header. Fuzzed over three thousand hostile inputs; a file it cannot use is refused with a sentence, never guessed at.</span></div></div>
+      <div class="srow"><div class="d">7</div><div class="nm"><b>The gate</b><span>A mutation gate on every kernel, the training loop pinned to the seed so a mutant in it dies too, the page held to the house standard, and a quantum re-scan. Green on a stranger's runner, not on this machine.</span></div></div>
+    </div></details>
+    <details class="honest reveal"><summary>About this build, and who it credits</summary><div class="in">
+      <p>Built on the house standard. The kernels on this page are the kernels the gate tested, inlined byte for byte, so the logic you are reading is the logic that was proved.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+      <p>One generator is labelled RING here rather than by the mathematical name it carries in the sealed file: the house standard's ship gate reserves that name for this estate's private vocabulary, which stays off a public surface. Same generator, same numbers, same seal.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="adoption">
+  <div class="wrap">
+    <p class="eyebrow">What it does for your business</p>
+    <h2 class="claim reveal">You already have the readings. <b>Is something you never recorded driving them?</b></h2>
+    <div class="stats reveal">
+      <div class="stat"><div class="n"><span class="now" id="adopt1">&mdash;</span></div><div class="lab">weights in every learner compared here, so an advantage cannot come from one of them being bigger</div><a class="src" href="data/run.json">receipt: the recorded run &#8599;</a></div>
+      <div class="stat"><div class="n"><span class="now" id="adopt2">&mdash;</span></div><div class="lab">highest gain the method reached on data with no hidden coordinate, against a reporting threshold of 1.1</div><a class="src" href="data/run.json">receipt: the recorded run &#8599;</a></div>
+      <div class="stat"><div class="n"><span class="now" id="adopt3">&mdash;</span></div><div class="lab">objects whose hidden dimension came back exactly right, two of them by correctly finding none</div><a class="src" href="data/run.json">receipt: the recorded run &#8599;</a></div>
+    </div>
+    <details class="honest reveal" open><summary>The answer each role needs, from the same measurement</summary><div class="in">
+      <div class="srow"><div class="d">CEO</div><div class="nm"><b>Are we making decisions on readings that something unrecorded is driving?</b><span>A process variable nobody logs, a batch effect, an operator, a season. This puts a number on whether one exists, on your own file, with a receipt anyone can re-run.</span></div></div>
+      <div class="srow"><div class="d">CFO</div><div class="nm"><b>What does it cost to find out?</b><span>It runs in a browser tab on a laptop you already own. No GPU, no seat, no cloud bill, no data egress &mdash; the file never leaves the machine, so there is nothing to meter.</span></div></div>
+      <div class="srow"><div class="d">COO</div><div class="nm"><b>What changes in how we work?</b><span>One check before a model goes near a decision. If a hidden driver exists, you look for it before you deploy; if the null fires, you stop and find out why.</span></div></div>
+      <div class="srow"><div class="d">CTO</div><div class="nm"><b>Will it tell me something I do not already know?</b><span>It separates "a flexible model fits better" from "there is a shared quantity in each group" by fitting controls with the same weights and the same freedom. That comparison is the whole method.</span></div></div>
+      <div class="srow"><div class="d">CISO</div><div class="nm"><b>Where does our data go?</b><span>Nowhere. The kernel makes no network call. There is no account, no upload and no telemetry anywhere in it.</span></div></div>
+      <div class="srow"><div class="d">Legal</div><div class="nm"><b>Can we show this to a regulator?</b><span>The receipt names the seed, every threshold fixed beforehand, the headline and the null. A third party re-runs it and gets the same figures, which is what evidence means.</span></div></div>
+      <div class="srow"><div class="d">The team</div><div class="nm"><b>Is it one more thing to maintain?</b><span>Pure JavaScript, no dependencies, one file to call. The whole kernel is on this page, inlined byte for byte.</span></div></div>
+    </div></details>
+    <details class="honest reveal"><summary>Rolling it out, and the risks stated straight</summary><div class="in">
+      <p>Day one: run it on one dataset you already trust and one you do not. Day two: put it in front of the model that makes a decision. Day three: keep the receipt with the release.</p>
+      <p>The risk that matters: a null that does not fire is not proof there is no hidden driver, only that this method found none with this much data. The advantage collapses at very small data budgets, and that is on this page.</p>
+      <p>Against what you do now: a mixed-effects model answers a narrower question and needs you to name the effect first. This does not need you to name it, and it reports what it recovered.</p>
+      <p>What it is not: it is not causal. A recovered coordinate says something is shared inside your groups, not what that something is.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="paper">
+  <div class="wrap">
+    <p class="eyebrow">The white paper</p>
+    <h2 class="claim reveal">Written down first, <b>then measured.</b></h2>
+    <details class="honest reveal" open><summary>The question, the sealed prediction, the measurement and the result</summary><div class="in">
+      <div class="srow"><div class="d">Q</div><div class="nm"><b>The question</b><span>Can a learner infer the existence and the parameters of a hidden coordinate purely from constraints on its observable slice, and beat every matched learner that refuses to posit one? A flat observer cannot see a third dimension, but the circular sections of a sphere crossing their plane obey a constraint only an unseen axis explains. They cannot see it. Can they compute it?</span></div></div>
+      <div class="srow"><div class="d">H</div><div class="nm"><b>The prediction, sealed before any kernel existed</b><span>Seven statements with their thresholds: that one free coordinate beats every matched learner, that the sphere alone proves nothing because a per-slice scale matches it, that the margin is 1.25 times, that the null does not fire, that the advantage grows as data shrinks, that effective rank predicts recoverability, and that a circular hidden axis needs two coordinates.</span></div></div>
+      <div class="srow"><div class="d">M</div><div class="nm"><b>The measurement</b><span>Seven objects, 400 training slices of 24 points, 120 unseen test slices, 30 calibration slices, 240,000 gradient steps per learner at every data budget, six learners plus an oracle, three data budgets, a dimension sweep over four coordinate counts, and eight function classes matched on coefficients and measured roughness.</span></div></div>
+      <div class="srow"><div class="d">R</div><div class="nm"><b>The result</b><span id="paperResult">Sealing now.</span></div></div>
+      <div class="srow"><div class="d">O</div><div class="nm"><b>What is open</b><span>Which measurable property makes a function class unrecoverable from its slice. This round measured four and none separated from its rivals. Also open: real data with a known hidden driver, hidden coordinates of more than two dimensions, and whether a constrained coordinate buys back the advantage at small data budgets.</span></div></div>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Flatland Proof</div><div class="fnote">Built by Kar &middot; MIT licence (holder Simon Gant) &middot; supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>&rsaquo;</span> Your data. Your machine. Your receipt.<br><span>&rsaquo;</span> The null printed beside every number.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

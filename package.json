@@ -1,0 +1,16 @@
+{
+ "name": "flatland-proof",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "description": "Two matched learners on slices of an object with one more coordinate than they can see. The null is printed beside every number.",
+ "license": "MIT",
+ "scripts": {
+  "test": "node --test test/*.test.mjs",
+  "run": "node src/run.mjs",
+  "page": "node scripts/make-page.mjs",
+  "seal": "node scripts/seal.mjs",
+  "seal:check": "node scripts/seal.mjs --check",
+  "serve": "node scripts/serve.mjs"
+ }
+}

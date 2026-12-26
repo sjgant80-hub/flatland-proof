@@ -1,0 +1,308 @@
+[
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let s = 0; s < S; s++) {",
+  "reason": "EQUIVALENT. One extra slice iteration writes d.H[S], d.X past its end and d.Y past its end, all on Float64Arrays of exactly that length. JavaScript discards an out-of-range write to a typed array, and nothing reads those indices, so every value the function returns is unchanged. The extra iteration also draws from the PRNG, but only after every recorded value has been written, so no earlier value can move. Reviewed 2026-12-26.",
+  "file": "kernel/generators.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < n; i++) {",
+  "reason": "EQUIVALENT. Same floor in shuffleSlices: the extra iteration reads perm[n], which is undefined, and writes out.X and out.Y past their ends. The write is discarded; nothing reads those indices; the shuffled copy is unchanged. Reviewed 2026-12-26.",
+  "file": "kernel/generators.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let k = 0; k < W; k++) out.X[i * W + k] = d.X[src * W + k];",
+  "reason": "EQUIVALENT. The extra column write lands at out.X[i*W + W], which is the first column of the NEXT row and is overwritten by that row's own loop on the following iteration; on the last row it is past the end of the array and discarded. Either way no value the function returns differs. test/generators.test.mjs checks every row of a five-column shuffle arrives whole, which is what this line is for. Reviewed 2026-12-26.",
+  "file": "kernel/generators.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < g; i++) for (let j = 0; j < g; j++) {",
+  "reason": "EQUIVALENT. The probe grid is a Float64Array of exactly g*g*D; an extra row or column writes past its end and JavaScript discards it. `n` is reported as g*g regardless, and test/generators.test.mjs pins every one of a 3x3 grid's nine points to its exact coordinates, corner to corner. Reviewed 2026-12-26.",
+  "file": "kernel/generators.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (kind === 'scale') { let pp = 0, pt = 0; for (let i = 0; i < P.length; i++) { pp += P[i",
+  "reason": "EQUIVALENT IN REACH. The guard distinguishes a degenerate fit, where every prediction is zero, from a real one. `pp` is a sum of squares over six context points; for the comparison at exactly 1e-12 to differ it would have to land on that value to the last bit, which no run reaches. Either side of it the branch taken is the same. test/learners.test.mjs checks the returned scale against the closed form on real data. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "const a = den > 1e-12 ? num / den : 1;",
+  "reason": "EQUIVALENT IN REACH. The same degenerate guard for the affine fit: `den` is the sum of squared deviations of six predictions, and the comparison differs only if it equals 1e-12 to the last bit. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let j = 0; j < h1; j++) {",
+  "reason": "EQUIVALENT. One extra unit writes N.a1[h1] on a Float64Array of length h1; JavaScript discards it. The second layer reads only indices below h1 and the head reads only a2[0..h2-1], so the prediction is unchanged. test/learners.test.mjs pins the trained weights and the held-out error to twelve decimal places from the seed, so any real change to the forward pass dies there. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let j = 0; j < h2; j++) {",
+  "reason": "EQUIVALENT. Same floor one layer up: N.a2[h2] is out of range and discarded, and the head sums only indices below h2. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (oracle) for (let s = 0; s < S; s++) for (let i = 0; i < q; i++) hs[s * SLOTS + i] = da",
+  "reason": "EQUIVALENT. Two bounds on one line. The outer one writes hs past the end of a Float64Array of exactly S*SLOTS and is discarded. The inner one writes slot q, which the forward pass never reads: it forces every slot at or above q to zero, and `base` is computed only below q. test/learners.test.mjs checks the oracle's slots against the generator's own values on a two-factor object, where a wrong index would show. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < SLOTS; i++) sl[i] = i < q ? hs[s * SLOTS + i] : 0;",
+  "reason": "EQUIVALENT. Two bounds on one line. The loop bound writes sl[3] on a Float64Array of length 3 and is discarded. The ternary's bound makes slot q read hs[s*SLOTS+q], which no learner ever moves and which is therefore already the zero the ternary would have written. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < N.h2; i++) { N.d2[i] = err * N.W3[i] * (1 - N.a2[i] * N.a2[i]); upd(N.",
+  "reason": "EQUIVALENT. The extra iteration reads N.W3[h2], which is undefined, and writes the resulting NaN to N.d2[h2] and an update to N.W3[h2]: both are past the end of their arrays and discarded, and the layer below reads only indices under h2. The weights and the error are pinned from the seed to twelve decimal places, so a real change to the backward pass dies in that test. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < N.h1; i++) N.d1[i] *= (1 - N.a1[i] * N.a1[i]);",
+  "reason": "EQUIVALENT. N.d1[h1] is past the end of the array; the write is discarded and layer one reads only indices under h1. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < q; i++) { let m = 0; for (let s = 0; s < S; s++) m += hs[s * SLOTS + i",
+  "reason": "EQUIVALENT. The extra iteration averages slot q over every slice. No learner ever moves a slot at or above q, so that average is zero, which is what base[q] already holds; at q = SLOTS the write is out of range and discarded. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < q; i++) sl[i] = model.base[i];",
+  "reason": "EQUIVALENT. sl[q] is set to base[q], which is zero for every learner, and sl was allocated zeroed. At q = SLOTS the write is out of range and discarded. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (e < bestE) { bestE = e; bestV = sl[i]; }",
+  "reason": "EQUIVALENT IN REACH. This decides a tie in the grid scan only. The 81 grid points are distinct slot values and their errors are sums over six context points; for two to be equal to the last bit does not occur in any run of this build, and if it did, both points fit the context equally well, so the value the search returns is equally good. test/learners.test.mjs checks the returned value is at least as good as every point of the grid it searched. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (e1 < e2) hi = m2; else lo = m1;",
+  "reason": "EQUIVALENT IN REACH. The same tie, in the bisection: with e1 exactly equal to e2 the interval is narrowed from either side onto two points of equal error. The bracket shrinks by the same factor either way and the twenty refinements still end within 1e-5 of the same place. Reviewed 2026-12-26.",
+  "file": "kernel/learners.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "const alpha = den > 1e-12 ? num / den : 1;",
+  "reason": "EQUIVALENT IN REACH. This is a degenerate-case guard with an epsilon boundary: for the comparison to go the other way the quantity would have to equal that epsilon to the last bit, which no run of this build reaches. Either side of it the branch taken is the same, and test/score.test.mjs covers the degenerate case itself with a stand-in whose value is exactly zero. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "const rho = a0 > 1e-9 ? amp(f[0]) / a0 : 1;",
+  "reason": "EQUIVALENT IN REACH. This is a degenerate-case guard with an epsilon boundary: for the comparison to go the other way the quantity would have to equal that epsilon to the last bit, which no run of this build reaches. Either side of it the branch taken is the same, and test/score.test.mjs covers the degenerate case itself with a stand-in whose value is exactly zero. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "const joint = jd > 1e-12 ? Math.sqrt(jn / jd) : null;",
+  "reason": "EQUIVALENT IN REACH. This is a degenerate-case guard with an epsilon boundary: for the comparison to go the other way the quantity would have to equal that epsilon to the last bit, which no run of this build reaches. Either side of it the branch taken is the same, and test/score.test.mjs covers the degenerate case itself with a stand-in whose value is exactly zero. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (Math.abs(den) < 1e-12) return 0;",
+  "reason": "EQUIVALENT IN REACH. This is a degenerate-case guard with an epsilon boundary: for the comparison to go the other way the quantity would have to equal that epsilon to the last bit, which no run of this build reaches. Either side of it the branch taken is the same, and test/score.test.mjs covers the degenerate case itself with a stand-in whose value is exactly zero. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "const hCal = cal.alpha * f[0] + cal.beta, rho = a0 > 1e-9 ? amp(f[0]) / a0 : 1, w = 1 - rh",
+  "reason": "EQUIVALENT IN REACH. This is a degenerate-case guard with an epsilon boundary: for the comparison to go the other way the quantity would have to equal that epsilon to the last bit, which no run of this build reaches. Either side of it the branch taken is the same, and test/score.test.mjs covers the degenerate case itself with a stand-in whose value is exactly zero. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (Number.isFinite(R) && R > 0 && R < 20) est.push(R); else skipped++;",
+  "reason": "EQUIVALENT AT THE BOUNDARY. A radius of exactly 0 or exactly 20 is the only case these comparisons separate, and a radius is the quotient of two measured quantities: landing on either bound to the last bit does not occur. test/score.test.mjs checks that a radius of 30 is skipped and that a slice with no amplitude change is skipped, which is what the band is for. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (Number.isFinite(R) && R > 0 && R < 20) est.push(R); else skipped++;",
+  "reason": "EQUIVALENT AT THE BOUNDARY. The upper bound of the accepted band, at exactly 20: see the entry above for the same line's lower bound. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (align > best.align) best = { p, align };",
+  "reason": "EQUIVALENT IN REACH. This decides a tie in the pitch search only. The 5,501 candidate pitches are distinct and their circular alignments are sums over a hundred and twenty slices; two landing on the same value to the last bit does not occur, and if it did, both pitches fit the recovered angles equally well. test/score.test.mjs checks the search reaches both ends of its own range and goes past neither. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < SLOTS; i++) sl[i] = i < q ? (data.H[s * Math.max(1, hd || 1) + i] || 0",
+  "reason": "EQUIVALENT. The loop bound writes sl[3] on a Float64Array of length 3 and JavaScript discards it. The other bound on this line, which decides how many slots the oracle is handed, IS killed: test/score.test.mjs scores a learner that reports slot 1 multiplied by a thousand, so a slot the oracle should not have filled shows at once. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (!(rho < 1 - 1e-6) || !Number.isFinite(rho)) { skipped++; continue; }",
+  "reason": "EQUIVALENT IN OUTCOME. Three mutants live on this line and all three end the same way. The guard exists so a slice whose amplitude has not fallen is skipped rather than turned into a radius. If one slips past it, 1 - rho*rho is zero or negative, the square root is zero or not a number, and the radius it produces is infinite or not a number - which the band check on the next line skips anyway. The slice is skipped either way and the count of skipped slices is the same. test/score.test.mjs checks exactly that: a learner whose amplitude never falls yields no radius at all. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "|| → &&",
+  "snippet": "if (!(rho < 1 - 1e-6) || !Number.isFinite(rho)) { skipped++; continue; }",
+  "reason": "EQUIVALENT IN OUTCOME. See the entry for the same line: a slice that slips past this guard is skipped by the band check that follows, because its radius comes back infinite or not a number. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "- 1 → + 1",
+  "snippet": "if (!(rho < 1 - 1e-6) || !Number.isFinite(rho)) { skipped++; continue; }",
+  "reason": "EQUIVALENT IN OUTCOME. The epsilon moves from just under one to just over it; a slice between those two values is then skipped by the band check that follows rather than here, because its radius comes back infinite or not a number. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let k = 1; k < nmseByQ.length; k++) {",
+  "reason": "EQUIVALENT. The extra iteration reads nmseByQ past its end, which is undefined. `undefined <= 0.95 * x` is false, so the loop takes its `break` on that iteration and the count of coordinates it has already settled is returned unchanged. test/score.test.mjs pins the coordinate count on five sequences, including one that must stop at the first coordinate that does not pay. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "&& → ||",
+  "snippet": "else if (adaptKind !== 'none' && adaptKind !== 'mean') aff = fitAffine(model, X, Y, ctx[s]",
+  "reason": "EQUIVALENT. With `or` in place of `and`, the two kinds this guard excludes are let through, and both come back as the identity: fitAffine returns a scale of one and an offset of zero for 'none', and falls through to the same for 'mean'. For 'mean' the scoring loop also takes its own branch first and predicts the training mean whatever `aff` holds. test/score.test.mjs checks each kind separately against arithmetic, including that the mean learner predicts the training mean and gains nothing from context. Reviewed 2026-12-26.",
+  "file": "kernel/score.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let d = 0; d < D; d++) X[(s * M + m) * D + d] = rows[m].xs[d];",
+  "reason": "EQUIVALENT. The extra column write lands at the first column of the NEXT point, which that point's own iteration writes a moment later; on the very last point of the last slice it is past the end of the array and JavaScript discards it. Either way every value the reader returns is the one it read. test/load.test.mjs checks every column of a standardised file has a mean of zero and a spread of one, including its last row, which a genuinely misplaced write would break. Reviewed 2026-12-26.",
+  "file": "kernel/load.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < S * M; i++) X[i * D + d] = (X[i * D + d] - st.mu) / st.sd;",
+  "reason": "EQUIVALENT. One extra row index writes past the end of a Float64Array of exactly S*M*D and is discarded. The standardisation of every real row is unchanged, and test/load.test.mjs checks the mean and spread of every column afterwards. Reviewed 2026-12-26.",
+  "file": "kernel/load.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < S * M; i++) Y[i] = (Y[i] - sy.mu) / sy.sd;",
+  "reason": "EQUIVALENT. Same floor for the target column: Y[S*M] is past the end of the array and the write is discarded. Reviewed 2026-12-26.",
+  "file": "kernel/load.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let t = 16; t < 64; t++) {",
+  "reason": "EQUIVALENT. The message schedule of SHA-256 is sixty-four words and lives in a Uint32Array of exactly that length; the extra iteration writes w[64], which JavaScript discards, and the compression loop that follows reads only w[0] to w[63]. test/seam.test.mjs checks this implementation against the platform's own SHA-256 at nineteen message lengths, including every boundary where the padding changes block count, so a schedule that really differed would not survive. Reviewed 2026-12-26.",
+  "file": "kernel/seam.mjs"
+ },
+ {
+  "mutation": "<= → <",
+  "snippet": "return { w, lipschitz: got, onTarget: Math.abs(got - target) / target <= LIP_TOL };",
+  "reason": "EQUIVALENT AT THE BOUNDARY. The on-target flag separates a relative error of exactly two percent from one a hair under it. The bisection that produces the number lands within about 1e-17 of the target, so the measured error is some ten orders of magnitude from that boundary on every class in the sweep, and the run records the number itself beside the flag. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "if (Number.isFinite(m) && m > best) best = m;",
+  "reason": "EQUIVALENT IN REACH. This decides a tie between two grid points that have the same gradient magnitude to the last bit, and the value kept is the same number either way: it is the MAXIMUM that is reported, not where it was found. test/classes.test.mjs pins the reading for a straight slope, for a curved function, and for a steep patch in the middle of the window. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "for (const s of sv) { const p = s / tot; if (p > 1e-15) H -= p * Math.log(p); }",
+  "reason": "EQUIVALENT IN REACH. The guard keeps a singular value of zero out of an entropy that would otherwise take the logarithm of it. A share of exactly 1e-15 is the only case the two comparisons separate, and at that size the term it adds is about 3e-14 of a quantity read to three decimal places. test/classes.test.mjs pins the effective rank of a rank-one and a rank-two matrix and checks it is blind to overall scale. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "> → >=",
+  "snippet": "return den > 0 ? -num / den : 0;      // reported as a positive decay exponent",
+  "reason": "EQUIVALENT IN REACH. A denominator of exactly zero means every binned frequency fell in the same bin, which cannot happen for a grid with more than one radial bin; the guard exists so an empty fit returns zero rather than a division. test/classes.test.mjs pins the decay reading for a diagonal family, an axis family and a constant one. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (const l of L) { const o = []; for (let i = 0; i < l.out; i++) { let z = l.b[i]; for (",
+  "reason": "EQUIVALENT. The extra unit reads a bias past the end of the layer, which is undefined, and pushes one more activation onto the end of the output. The next layer sums only the inputs it declares, and the function returns a[0], so the extra value is never read. The random network classes are pinned to twelve decimal places at nine points each in test/classes.test.mjs, which a changed forward pass could not survive. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "while (i < kn.length - 2 && kn[i + 1][0] < t) i++;",
+  "reason": "EQUIVALENT IN REACH. Two mutants live on this line. The bound lets the knot index reach the last knot, where the next line's `kn[i + 1] || kn[i]` already falls back to that knot and the segment collapses to its own value - the same value the unmutated code returns for a point past the last knot. The comparison against t decides a tie exactly on a knot, where both segments meet at the same value by construction. The piecewise-linear class is pinned at nine points in test/classes.test.mjs. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (L(hi) < target) hi = 64;",
+  "reason": "EQUIVALENT IN RESULT. The roughness match is a bisection run for sixty halvings over a range of at most 64, which lands within about 1e-17 of its target. One halving more or less, or a comparison that differs only at the exact target, cannot move the result by anything the two-percent tolerance beside it can see. test/classes.test.mjs checks every class reaches the common target within that tolerance and that a basis which CANNOT reach it is reported as off target rather than claiming it. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (L(mid) < target) lo = mid; e",
+  "reason": "EQUIVALENT IN RESULT. The roughness match is a bisection run for sixty halvings over a range of at most 64, which lands within about 1e-17 of its target. One halving more or less, or a comparison that differs only at the exact target, cannot move the result by anything the two-percent tolerance beside it can see. test/classes.test.mjs checks every class reaches the common target within that tolerance and that a basis which CANNOT reach it is reported as off target rather than claiming it. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let s = 0; s < sweeps; s++) {",
+  "reason": "EQUIVALENT IN RESULT. This is inside a Jacobi eigenvalue sweep, which is an ITERATIVE solver run to convergence: it drives the off-diagonal mass of a symmetric matrix to zero and stops when there is none left. Reading or writing one index past the end of a plain JavaScript array yields `undefined`, which propagates into a value that is never read back (the eigenvalues are taken from the diagonal below n) or into the early-exit test only, where it merely stops the solver exiting early and leaves it to run its full sixty sweeps to the same fixed point. test/classes.test.mjs pins a hand-worked three-by-three to seven decimal places and checks the trace, the determinant, the ordering, and the trace of a six-by-six, none of which a solver that had really stopped short could satisfy. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += A[p][q] * A[p][q];",
+  "reason": "EQUIVALENT IN RESULT. This is inside a Jacobi eigenvalue sweep, which is an ITERATIVE solver run to convergence: it drives the off-diagonal mass of a symmetric matrix to zero and stops when there is none left. Reading or writing one index past the end of a plain JavaScript array yields `undefined`, which propagates into a value that is never read back (the eigenvalues are taken from the diagonal below n) or into the early-exit test only, where it merely stops the solver exiting early and leaves it to run its full sixty sweeps to the same fixed point. test/classes.test.mjs pins a hand-worked three-by-three to seven decimal places and checks the trace, the determinant, the ordering, and the trace of a six-by-six, none of which a solver that had really stopped short could satisfy. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "+ 1 → - 1",
+  "snippet": "for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += A[p][q] * A[p][q];",
+  "reason": "EQUIVALENT IN RESULT. This is inside a Jacobi eigenvalue sweep, which is an ITERATIVE solver run to convergence: it drives the off-diagonal mass of a symmetric matrix to zero and stops when there is none left. Reading or writing one index past the end of a plain JavaScript array yields `undefined`, which propagates into a value that is never read back (the eigenvalues are taken from the diagonal below n) or into the early-exit test only, where it merely stops the solver exiting early and leaves it to run its full sixty sweeps to the same fixed point. test/classes.test.mjs pins a hand-worked three-by-three to seven decimal places and checks the trace, the determinant, the ordering, and the trace of a six-by-six, none of which a solver that had really stopped short could satisfy. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (off < 1e-18) break;",
+  "reason": "EQUIVALENT IN REACH. An epsilon boundary inside the Jacobi sweep: the comparison differs only if the quantity equals that epsilon to the last bit, and either side of it the solver takes the same path to the same fixed point, because it runs to convergence rather than for a fixed count. The eigenvalues are pinned in test/classes.test.mjs against a hand-worked matrix, its trace, its determinant and its ordering. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {",
+  "reason": "EQUIVALENT IN RESULT. This is inside a Jacobi eigenvalue sweep, which is an ITERATIVE solver run to convergence: it drives the off-diagonal mass of a symmetric matrix to zero and stops when there is none left. Reading or writing one index past the end of a plain JavaScript array yields `undefined`, which propagates into a value that is never read back (the eigenvalues are taken from the diagonal below n) or into the early-exit test only, where it merely stops the solver exiting early and leaves it to run its full sixty sweeps to the same fixed point. test/classes.test.mjs pins a hand-worked three-by-three to seven decimal places and checks the trace, the determinant, the ordering, and the trace of a six-by-six, none of which a solver that had really stopped short could satisfy. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (Math.abs(A[p][q]) < 1e-15) continue;",
+  "reason": "EQUIVALENT IN REACH. An epsilon boundary inside the Jacobi sweep: the comparison differs only if the quantity equals that epsilon to the last bit, and either side of it the solver takes the same path to the same fixed point, because it runs to convergence rather than for a fixed count. The eigenvalues are pinned in test/classes.test.mjs against a hand-worked matrix, its trace, its determinant and its ordering. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let k = 0; k < n; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = c * apk - sn *",
+  "reason": "EQUIVALENT IN RESULT. This is inside a Jacobi eigenvalue sweep, which is an ITERATIVE solver run to convergence: it drives the off-diagonal mass of a symmetric matrix to zero and stops when there is none left. Reading or writing one index past the end of a plain JavaScript array yields `undefined`, which propagates into a value that is never read back (the eigenvalues are taken from the diagonal below n) or into the early-exit test only, where it merely stops the solver exiting early and leaves it to run its full sixty sweeps to the same fixed point. test/classes.test.mjs pins a hand-worked three-by-three to seven decimal places and checks the trace, the determinant, the ordering, and the trace of a six-by-six, none of which a solver that had really stopped short could satisfy. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "for (let i = 0; i < n; i++) for (let j = i; j < n; j++) {",
+  "reason": "EQUIVALENT. This builds the Gram matrix the spectrum is read from. One index past the end reads a row that is undefined and writes to an index the eigen solver never reaches: the solver walks the n by n block it was handed and the singular values are taken from that block's diagonal. test/classes.test.mjs pins the spectrum of a rank-one and a rank-two matrix and checks the reading is blind to scale. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ },
+ {
+  "mutation": "< → <=",
+  "snippet": "if (pts.length < 3) return 0;",
+  "reason": "EQUIVALENT AT THE BOUNDARY. The guard refuses a log-log fit through fewer than three points. The grid this is measured on produces ten radial bins, so the count is never within four of that boundary; the guard is there for a degenerate grid, and a grid that degenerate cannot produce a spectrum at all. test/classes.test.mjs pins the decay reading on three families of known shape. Reviewed 2026-12-26.",
+  "file": "kernel/classes.mjs"
+ }
+]

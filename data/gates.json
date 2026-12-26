@@ -1,0 +1,64 @@
+{
+ "witness": "v0.6",
+ "total": 417,
+ "killed": 359,
+ "clean": true,
+ "files": {
+  "kernel/generators.mjs": {
+   "total": 32,
+   "killed": 27,
+   "ignored": 5,
+   "clean": true
+  },
+  "kernel/learners.mjs": {
+   "total": 49,
+   "killed": 35,
+   "ignored": 14,
+   "clean": true
+  },
+  "kernel/score.mjs": {
+   "total": 54,
+   "killed": 40,
+   "ignored": 14,
+   "clean": true
+  },
+  "kernel/load.mjs": {
+   "total": 65,
+   "killed": 62,
+   "ignored": 3,
+   "clean": true
+  },
+  "kernel/classes.mjs": {
+   "total": 65,
+   "killed": 44,
+   "ignored": 21,
+   "clean": true
+  },
+  "kernel/seam.mjs": {
+   "total": 15,
+   "killed": 14,
+   "ignored": 1,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 134,
+   "killed": 134,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "kernel/rng.mjs": "a named PRNG, Box-Muller, Fisher-Yates and a rank correlation. Every one is pinned by test/identity.test.mjs against values written down from the seed, and the training loop in kernel/learners.mjs is pinned to twelve decimal places through it, so a mutant here dies in the learner gate rather than here.",
+  "src/run.mjs": "the harness that calls the gated kernels and writes data/run.json. It decides nothing a kernel does not: test/identity.test.mjs re-runs it from the seed and checks the recorded numbers come back byte for byte. Gated by reproduction.",
+  "vendor/ruler/kernel.mjs": "the measurement gate, pinned by SHA-256 in vendor/ruler/SOURCE.json and held by test/claims.test.mjs; mutation-gated in konomi-ruler, 72 of 73",
+  "vendor/seam/*.mjs": "the FAR END of the seam, pinned by SHA-256 in vendor/seam/SOURCE.json and held by test/seam.test.mjs; mutation-gated in dsi-bridge. It is vendored here precisely because it was written apart from the sender.",
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard"
+ }
+}

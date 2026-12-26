@@ -1,0 +1,9 @@
+{
+ "from": "https://github.com/sjgant80-hub/dsi-bridge",
+ "files": {
+  "vendor/seam/farend.mjs": "f9b5761b68a27d63c47fc3ebace2d5df6f78ffc3fcb635dbf12351c16bfe04b9",
+  "vendor/seam/assertion.mjs": "9e95145009312e3a9b6e3473e1e7845d11532c6d58f60e261c8416913c3a1201"
+ },
+ "vendored": "2026-12-26",
+ "why": "the FAR END of the seam, written apart from the sender: this build re-checks its own exported receipt against it, so the receipt is verified by something that did not make it"
+}

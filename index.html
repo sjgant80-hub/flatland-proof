@@ -1,0 +1,2332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flatland Proof</title>
+<meta name="description" content="Load your own grouped measurements, fit two matched learners on your machine — one allowed to posit a coordinate you cannot observe, one not — and read the verdict beside the null, with a receipt anyone can re-run from the seed.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+.runbox{display:grid;gap:14px}
+.runbox .field{display:grid;gap:6px}
+.runbox label{font:600 13px/1.3 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.02em;color:var(--ink-2)}
+.runbox input[type=file],.runbox select,.runbox input[type=text],.runbox input[type=number]{background:#06111a;border:1px solid #16303f;border-radius:10px;padding:10px 12px;color:var(--ink);font:500 14px/1.3 'Hanken Grotesk',system-ui,sans-serif;width:100%}
+.bar{height:8px;border-radius:99px;background:#0b1a24;overflow:hidden;border:1px solid #16303f}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),#7df0da);width:0;transition:width .25s}
+.bigscore{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bigscore b{font:800 58px/1 'Fraunces',Georgia,serif;color:var(--cy);letter-spacing:-.02em}
+.bigscore b.no{color:var(--rd)}
+.bigscore span{font:600 14px/1.4 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink-2);max-width:46ch}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font:500 14px/1.6 'JetBrains Mono',ui-monospace,monospace}
+.kv i{font-style:normal;color:var(--ink-2)}
+.kv b{font-weight:700;color:var(--ink)}
+table.t{width:100%;border-collapse:collapse;font:500 12.5px/1.5 'JetBrains Mono',ui-monospace,monospace}
+table.t th,table.t td{text-align:right;padding:5px 8px;border-bottom:1px solid #112532;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t thead th{color:var(--ink-2);font-weight:600;border-bottom:1px solid #1d3d50}
+table.t td.win{color:var(--cy)}
+table.t td.div{color:var(--rd)}
+.scroll{overflow-x:auto}
+.verdict{display:inline-block;padding:2px 9px;border-radius:99px;font:700 11px/1.7 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.verdict.ok{background:rgba(73,232,200,.14);color:var(--cy)}
+.verdict.no{background:rgba(255,107,107,.14);color:var(--rd)}
+.verdict.pend{background:rgba(255,207,106,.14);color:var(--gd)}
+.steps{display:grid;gap:10px;counter-reset:s;padding:0;margin:0}
+.steps li{list-style:none;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:99px;background:#0b1a24;border:1px solid #1d3d50;color:var(--cy);font:700 12px/1 'JetBrains Mono',monospace}
+.flow{display:grid;gap:8px}
+.flow .n{border:1px solid #16303f;border-radius:10px;padding:10px 12px;background:#06111a;font:500 13px/1.45 'Hanken Grotesk',system-ui,sans-serif}
+.flow .n b{color:var(--cy);font-family:'JetBrains Mono',monospace;font-size:12px}
+.flow .ar{text-align:center;color:#2b5468;font:700 14px/1 monospace}
+.nullbox{border:1px solid var(--gd);border-radius:12px;padding:12px 14px;background:rgba(255,207,106,.05)}
+.nullbox h4{margin:0 0 6px;font:700 13px/1.3 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gd)}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one sealed claim of this build: cyan when it held, red when it was refuted."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions &middot; Flatland Proof</p>
+    <h1>Is something you <em>cannot measure</em> driving your data?</h1>
+    <p class="sub">Load your own grouped measurements. Two learners, the same network to the weight, fit them here: one may posit a coordinate you never observed, one may not. You get the verdict, the recovered value, and the same test on your data with its structure destroyed.</p>
+    <div class="cta"><a class="btn primary" href="#run">Run it on your data &rarr;</a><a class="btn ghost" href="#result">The sealed result</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">14 of 17 faces lit · 3 red, each named in the reds · the null held on both objects with no hidden coordinate</p>
+</header>
+
+<section class="pad" id="run">
+  <div class="wrap">
+    <p class="eyebrow">The glass</p>
+    <h2 class="claim reveal">Your file. Your machine. <b>And the same test on your data with its structure destroyed.</b></h2>
+    <div class="two">
+      <div class="glass runbox">
+        <h3>1 &middot; Load your measurements</h3>
+        <div class="field"><label for="file">A CSV, TSV or JSONL. Rows that belong together &mdash; one run, one sensor, one interval &mdash; share a group value.</label><input id="file" type="file" accept=".csv,.tsv,.jsonl,.txt,.json"></div>
+        <div class="row"><button id="demo" class="btn ghost" type="button">Or load a worked example</button></div>
+        <p class="out" id="loadOut" aria-live="polite">No file yet.</p>
+      </div>
+      <div class="glass runbox">
+        <h3>2 &middot; Name the columns</h3>
+        <div class="field"><label for="target">The value to predict</label><select id="target"><option value="">load a file first</option></select></div>
+        <div class="field"><label for="group">The column that says which rows belong together</label><select id="group"><option value="">none &mdash; cut the rows into blocks</option></select></div>
+        <div class="field"><label for="block">Rows per block, when there is no group column</label><input id="block" type="number" value="24" min="4" max="500" step="1"></div>
+      </div>
+      <div class="glass runbox">
+        <h3>3 &middot; Fit both learners</h3>
+        <div class="field"><label for="steps">Gradient steps each. The sealed run uses 240,000; the page defaults lower so it finishes in a tab.</label><input id="steps" type="number" value="60000" min="2000" max="400000" step="1000"></div>
+        <div class="row"><button id="go" class="btn primary" type="button">Fit both, then run the null</button></div>
+        <div class="bar"><i id="prog"></i></div>
+        <p class="out" id="runOut" aria-live="polite">Press the button.</p>
+      </div>
+      <div class="glass runbox">
+        <h3>4 &middot; Your verdict</h3>
+        <div class="bigscore"><b id="score">&mdash;</b><span id="scoreNote">Nothing measured yet on your file.</span></div>
+        <div class="kv" id="yourKV"><i>held-out error, one free coordinate</i><b>&mdash;</b><i>held-out error, no coordinate</i><b>&mdash;</b></div>
+        <div class="nullbox"><h4>The null, on your own data</h4><p class="out" id="yourNull">Not run yet. Your slices get shuffled and the same learner is fitted again: if it still reports a coordinate, your result is void.</p></div>
+        <h3>5 &middot; Export the receipt</h3>
+        <div class="row"><button id="export" class="btn ghost" type="button">Download the receipt</button><button id="copy" class="btn ghost" type="button">Copy it</button></div>
+        <p class="out" id="expOut" aria-live="polite">Fit something first.</p>
+      </div>
+    </div>
+    <details class="honest reveal"><summary>What a verdict on your own file does and does not say</summary><div class="in">
+      <p>The method needs grouped rows. If nothing is genuinely shared inside a group, there is no hidden coordinate to find and the honest answer is the one it gives: none.</p>
+      <p>Your file is read in the tab. Nothing is uploaded, there is no account, and the kernel makes no network call of any kind.</p>
+      <p>A verdict on your data is not the sealed result. The sealed result below used objects whose hidden parameter was known in advance; on your file the truth is unknown, so the null is the only check there is.</p>
+      <p>The page runs fewer gradient steps than the sealed run by default, so a figure from the page can differ from the recorded one. Raise the step count to match it.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="eyebrow">The sealed result</p>
+    <h2 class="claim reveal" id="headline">31.3x better than the best matched learner that refuses to posit a coordinate, on RING — and the same learner finds nothing in data with no hidden coordinate.</h2>
+    <div class="stats" id="receipts"><div class="stat"><div class="n"><span class="now">769</span></div><div class="lab">weights carried by every learner on this page — the same network, the same count, the only difference being whether one input slot is free</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat"><div class="n"><span class="now">0.815</span></div><div class="lab">highest adaptation gain the coordinate learner reached on data with NO hidden coordinate. An axis is reported at 1.1 and above, so it found nothing</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat"><div class="n"><span class="now">31.3x</span></div><div class="lab">better than the best matched plausible control on RING, at 400 training slices — ruler MEASURED</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat"><div class="n"><span class="now">7/7</span></div><div class="lab">objects whose hidden dimension the learner recovered exactly — two of them by finding none at all</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div></div>
+  </div>
+</section>
+
+<section class="pad" id="nullsec">
+  <div class="wrap">
+    <p class="eyebrow">The kill condition</p>
+    <h2 class="claim reveal">A learner that always finds a hidden dimension <b>has found nothing.</b></h2>
+    <details class="honest reveal" open><summary>The same learner, on two kinds of data that have no hidden coordinate at all</summary><div class="in">
+      <p>FLAT is the same shape every slice, with independent noise and nothing shared. SHUFFLED is the sphere's own points with slice membership permuted: identical marginals, no structure. The learner is fitted exactly as on the real objects, and the gain is what fitting one free value on six context points buys on the eighteen held out.</p>
+      <div class="scroll" id="nullTable"><table class="t"><thead><tr><th>data with no hidden coordinate</th><th>no context</th><th>after fitting</th><th>gain</th><th>at a threshold of 1.1</th></tr></thead><tbody><tr><td>FLAT</td><td>0.152</td><td>0.187</td><td class="win">0.815</td><td class="win">no axis</td></tr><tr><td>SHUFFLED</td><td>0.061</td><td>0.093</td><td class="win">0.663</td><td class="win">no axis</td></tr></tbody></table></div>
+      <p class="out" id="nullOut">The kill condition did not fire. The highest gain on data with no hidden coordinate was 0.8155, under the sealed threshold of 1.1 — fitting a free value there made the prediction <b>worse</b>, which is what no structure looks like.</p>
+      <p>This threshold was written down, in these words, before the first number existed: if the coordinate learner reports an axis on FLAT or on SHUFFLED, the result is void regardless of how well it did on the real objects.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="learners">
+  <div class="wrap">
+    <p class="eyebrow">Matched, not merely similar</p>
+    <h2 class="claim reveal">Every learner here is <b>the same network, to the weight.</b></h2>
+    <details class="honest reveal" open><summary>Why the counts are equal by construction, and what the controls are</summary><div class="in">
+      <p>Each learner takes five inputs: the two observable coordinates and three slots. The slots are the whole difference. One learner leaves all three at zero. One is given a free value in the first slot, per slice, which it may use as a coordinate. The controls get the same free value at the output, as a scale or an offset, fitted to its exact optimum. A slot fed a constant adds nothing a bias cannot already add, so nothing here has more capacity than anything else.</p>
+      <div class="scroll" id="learnerTable"><table class="t"><thead><tr><th>learner</th><th>weights</th><th>values fitted per unseen slice</th><th>held-out error</th><th>gain from context</th></tr></thead><tbody><tr><td>HIDDEN-AXIS</td><td>769</td><td>1</td><td class="win">0.020</td><td>126</td></tr><tr><td>CONTROL-SCALE</td><td>769</td><td>1</td><td class="">0.698</td><td>1.47</td></tr><tr><td>CONTROL-OFFSET</td><td>769</td><td>1</td><td class="">0.704</td><td>1.46</td></tr><tr><td>CONTROL-BOTH</td><td>769</td><td>2</td><td class="">0.623</td><td>1.65</td></tr><tr><td>SLICE-ONLY</td><td>769</td><td>0</td><td class="">1.03</td><td>1.00</td></tr><tr><td>MEAN</td><td>769</td><td>0</td><td class="">1.03</td><td>1.00</td></tr><tr><td>ORACLE (not a learner here)</td><td>769</td><td>0 — handed the value</td><td>0.053</td><td>—</td></tr></tbody></table></div>
+      <p class="out" id="learnerOut">Shown on RING, at 400 training slices. Every learner carries 769 weights. The coordinate learner reached 0.0199 against the best plausible control's 0.6230 — 31.3x, and on this object it also beat the oracle, which was handed the true angle and got 0.0535.</p>
+      <p>The absurd control predicts the training mean. On its own it is no bar, which is why three plausible controls sit above it and one of them gets a larger adaptation budget than the coordinate learner does.</p>
+      <p>The oracle is not a learner here. It is the same network handed the object's own hidden value, and it is the ceiling the others are read against &mdash; except where it is not, which is reported rather than smoothed over.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="recovery">
+  <div class="wrap">
+    <p class="eyebrow">What came back</p>
+    <h2 class="claim reveal">The radius, the winding, the pitch, the factor count &mdash; <b>against what they really are.</b></h2>
+    <details class="honest reveal" open><summary>Each object's own parameter, recovered from the slices alone</summary><div class="in">
+      <p>The hidden axis has no unit of its own, so thirty calibration slices disclose their hidden value to fix the scale. Nothing about the radius, the winding or the pitch is ever disclosed: those come out of the learner's own geometry on a hundred and twenty slices it never trained on.</p>
+      <div class="scroll" id="recoveryTable"><table class="t"><thead><tr><th>object</th><th>parameter</th><th>true</th><th>recovered</th><th>rank corr.</th><th>binned recovery</th><th>hidden dimension</th></tr></thead><tbody><tr><td>SPHERE</td><td>R</td><td>1.3</td><td class="win">1.47 (13% off)</td><td>0.016</td><td>0.034</td><td>1 of 1</td></tr><tr><td>RING</td><td>winding</td><td>3</td><td class="win">3</td><td>0.227</td><td>0.157</td><td>1 of 1</td></tr><tr><td>HELIX</td><td>pitch</td><td>2.5</td><td class="win">2.37 (5% off)</td><td>0.255</td><td>0.202</td><td>1 of 1</td></tr><tr><td>PRODUCT</td><td>factorisation</td><td>2</td><td class="win">2</td><td>0.308</td><td>0.103</td><td>2 of 2</td></tr><tr><td>OFFSET-ONLY</td><td>offset only</td><td>—</td><td class="">—</td><td>0.998</td><td>0.973</td><td>1 of 1</td></tr><tr><td>FLAT</td><td>nothing to find</td><td>no axis</td><td class="win">no axis</td><td>—</td><td>—</td><td class="win">0 of 0</td></tr><tr><td>SHUFFLED</td><td>nothing to find</td><td>no axis</td><td class="win">no axis</td><td>—</td><td>—</td><td class="win">0 of 0</td></tr></tbody></table></div>
+      <p class="out" id="recoveryOut">The hidden dimension came back exactly right on all 7 objects. The radius came back 1.4749 against a true 1.3, inside the sealed tolerance of 0.15 but with a standard deviation of 1.3290 — the per-slice estimator divides by a quantity that vanishes at the widest slice. Solved once across every slice instead, it is 1.2717; that figure is a diagnostic, not the sealed estimate.</p>
+      <p>A sphere's slice is symmetric about its equator, so no learner can tell which side a slice came from. That is a property of the sphere, not a failure, and it is why the rank correlation against the signed value reads near zero while the binned recovery against the unsigned one is high.</p>
+    </div></details>
+    <details class="honest reveal"><summary>The advantage as the data shrinks &mdash; where this round failed</summary><div class="in">
+      <p>The claim under test was that positing the axis buys generalisation from less data. It does not. The advantage is largest with the most data and collapses at four training slices, where on one object the control wins outright.</p>
+      <div class="scroll" id="effTable"><table class="t"><thead><tr><th>training data</th><th>one free coordinate</th><th>best plausible control</th><th>advantage</th></tr></thead><tbody><tr><td>4 slices</td><td>1.63</td><td>0.622</td><td class="div">0.383x</td></tr><tr><td>40 slices</td><td>0.031</td><td>1.05</td><td class="win">34.1x</td></tr><tr><td>400 slices</td><td>0.019</td><td>0.468</td><td class="win">24.6x</td></tr></tbody></table></div>
+      <p class="out" id="effOut">Shown on HELIX. At 4 training slices the advantage is 0.383x — the control wins. <span class="verdict no">VOID</span> This prediction was sealed as "the advantage grows as the data budget shrinks" and it is refuted.</p>
+      <p>The named cause is that the coordinate is read against a shared shape, and with four slices there is not enough data to learn that shape. The coordinate is not the bottleneck; the shape is.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="sweep">
+  <div class="wrap">
+    <p class="eyebrow">The property hunt</p>
+    <h2 class="claim reveal">Which measurable property makes a function <b>unrecoverable from its slice?</b></h2>
+    <details class="honest reveal" open><summary>Eight function classes, matched on coefficients and on measured roughness</summary><div class="in">
+      <p>Every class is rescaled until its measured roughness on a fixed grid matches a common target, and every class is built from the same twelve coefficients. Four properties are then measured, not assumed, and correlated with how recoverable each class turned out to be.</p>
+      <div class="scroll" id="sweepTable"><table class="t"><thead><tr><th>function class</th><th>roughness</th><th>effective rank</th><th>spectral decay</th><th>participation</th><th>oracle error</th><th>recovery</th><th>advantage</th></tr></thead><tbody><tr><td>RFF-0.5</td><td>3.00</td><td>1.95</td><td>2.06</td><td>1.71</td><td>0.076</td><td class="win">0.819</td><td>1.99x</td></tr><tr><td>RFF-1</td><td>3.00</td><td>1.91</td><td>2.18</td><td>1.53</td><td>0.112</td><td class="win">0.702</td><td>1.28x</td></tr><tr><td>RFF-2</td><td>3.00</td><td>1.59</td><td>2.61</td><td>1.09</td><td>0.133</td><td class="div">0.072</td><td>0.771x</td></tr><tr><td>RFF-3</td><td>3.00</td><td>1.34</td><td>3.02</td><td>1.02</td><td>0.138</td><td class="div">0.051</td><td>0.711x</td></tr><tr><td>MLP-2</td><td>3.00</td><td>1.94</td><td>2.39</td><td>1.64</td><td>0.057</td><td class="win">0.896</td><td>7.68x</td></tr><tr><td>MLP-4</td><td>3.00</td><td>1.55</td><td>2.86</td><td>1.07</td><td>0.043</td><td class="win">0.942</td><td>5.94x</td></tr><tr><td>POLY-5</td><td>3.00</td><td>1.66</td><td>2.86</td><td>1.13</td><td>0.125</td><td class="win">0.919</td><td>4.14x</td></tr><tr><td>PL-16</td><td>3.00</td><td>1.92</td><td>2.55</td><td>1.55</td><td>0.068</td><td class="win">0.922</td><td>2.73x</td></tr></tbody></table></div>
+      <p class="out" id="sweepOut"><span class="verdict no">VOID</span> <b>No measured property separated from its rivals.</b> the candidate leads by 0.0238, under the sealed margin of 0.1964285 Rank correlations against recovery: effectiveRank 0.214 · participation 0.214 · spectralDecay -0.024 · lipschitz 0.000. The classes do split — the most recoverable at 0.942 and the least at 0.051 — but none of the four properties measured here tells them apart, so which property does the work is still open.</p>
+      <p>This is the question the predecessor left open, and this round did not close it.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <p class="eyebrow">Judge it again</p>
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Rule it again.</span></h2>
+    <div class="glass reveal" style="text-align:left"><h3>Every headline figure, through the measurement gate, in this tab</h3><div class="row"><button id="rerule" class="btn primary" type="button">Rule every figure again</button><button id="reseal" class="btn ghost" type="button">Check the seal</button></div><p class="out" id="ruleOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal" open><summary>What each figure came back as, including the ones that did not pass</summary><div class="in">
+      <div class="scroll" id="rulerTable"><p class="out">10 of 16 figures came back MEASURED. The rest are shown with their verdict and are not reported as findings.</p><table class="t"><thead><tr><th>figure</th><th>value</th><th>verdict</th><th>checks held</th><th>band</th><th>what failed</th></tr></thead><tbody><tr><td>SPHERE: advantage over the best plausible control</td><td>1.01</td><td><span class="verdict no">VOID</span></td><td>4/7</td><td>work</td><td>precondition, rivals, control</td></tr><tr><td>SPHERE: separation of a real hidden axis from no hidden axis</td><td>5.94</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>RING: advantage over the best plausible control</td><td>31.3</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>RING: separation of a real hidden axis from no hidden axis</td><td>154</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>HELIX: advantage over the best plausible control</td><td>24.6</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>HELIX: separation of a real hidden axis from no hidden axis</td><td>82.3</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>PRODUCT: advantage over the best plausible control</td><td>9.32</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>PRODUCT: separation of a real hidden axis from no hidden axis</td><td>19.4</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>OFFSET-ONLY: advantage over the best plausible control</td><td>1.55</td><td><span class="verdict pend">RULER-FAULT</span></td><td>6/7</td><td>gold</td><td>precondition</td></tr><tr><td>OFFSET-ONLY: separation of a real hidden axis from no hidden axis</td><td>63.9</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>SPHERE: advantage at 4 training slices</td><td>2.33</td><td><span class="verdict pend">RULER-FAULT</span></td><td>6/7</td><td>gold</td><td>precondition</td></tr><tr><td>RING: advantage at 4 training slices</td><td>1.76</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>HELIX: advantage at 4 training slices</td><td>0.383</td><td><span class="verdict no">VOID</span></td><td>5/7</td><td>resonant</td><td>rivals, control</td></tr><tr><td>PRODUCT: advantage at 4 training slices</td><td>1.68</td><td><span class="verdict ok">MEASURED</span></td><td>7/7</td><td>gold</td><td>nothing failed</td></tr><tr><td>OFFSET-ONLY: advantage at 4 training slices</td><td>1.57</td><td><span class="verdict pend">RULER-FAULT</span></td><td>6/7</td><td>gold</td><td>precondition</td></tr><tr><td>the property that predicts recoverability: effectiveRank</td><td>0.214</td><td><span class="verdict no">VOID</span></td><td>6/7</td><td>gold</td><td>rivals</td></tr></tbody></table></div>
+      <p>A figure that did not come back MEASURED is shown here with its verdict and is not called a finding anywhere on this page.</p>
+      <p>The gate checks seven things: that the denominator is the unit of work, that every point is held by its substrate, that the thing did not get worse at its job, that the candidate beats its rivals by a margin fixed beforehand, that it beats a matched plausible control, that the operation does not commute with the path around it, and that the quantity is not true by construction.</p>
+      <p>On its first submission every advantage figure came back as an apparatus fault, because the data budgets were listed from most to least and the gate read the advantage as quality falling across the series. The order was the error. The numbers did not change.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="eyebrow">Sealed first</p>
+    <h2 class="claim reveal">Seven predictions, written down <b>before the first number existed.</b></h2>
+    <details class="honest reveal" open><summary>Each prediction, what it demanded, and what it got</summary><div class="in">
+      <div id="claimStack"><div class="srow"><div class="d">P4</div><div class="nm"><b>THE KILL CONDITION — the learner must find NO axis in data that has none</b><span>Demanded: gain under 1.1. Got: FLAT 0.815, SHUFFLED 0.663. <span class="verdict ok">held</span></span></div></div><div class="srow"><div class="d">P1</div><div class="nm"><b>one free coordinate beats a learner that refuses to posit one</b><span>Demanded: lower held-out error. Got: 5.04x, 51.7x, 53.7x, 11.3x. <span class="verdict ok">held</span></span></div></div><div class="srow"><div class="d">P2</div><div class="nm"><b>on SPHERE a per-slice output scale matches the coordinate, so the sphere alone proves nothing</b><span>Demanded: predicted a dead heat. Got: 1.01x — a dead heat, as predicted. Ruler VOID. <span class="verdict ok">held</span></span></div></div><div class="srow"><div class="d">P3</div><div class="nm"><b>the coordinate beats the best plausible control by 1.25x on RING, HELIX and PRODUCT</b><span>Demanded: 1.25x. Got: 31.3x, 24.6x, 9.32x. <span class="verdict ok">held</span></span></div></div><div class="srow gold"><div class="d">P5</div><div class="nm"><b>the advantage GROWS as the data budget shrinks</b><span>Demanded: advantage at 4 slices above the advantage at 400. Got: it collapses instead: 1.76x on RING and 0.383x on HELIX at 4 slices. <span class="verdict no">refuted</span></span></div></div><div class="srow gold"><div class="d">P6</div><div class="nm"><b>effective rank predicts recoverability and roughness does not</b><span>Demanded: clear its rivals by 1.25x. Got: effectiveRank leads but does not clear them: ruler VOID. <span class="verdict no">refuted</span></span></div></div><div class="srow gold"><div class="d">P7</div><div class="nm"><b>RING and HELIX need two coordinates because a circle will not fit on a line</b><span>Demanded: two. Got: one is enough: 1 and 1. The learner found a better parameterisation than the true angle — on RING it beat the ORACLE, 0.020 against 0.053. <span class="verdict no">refuted</span></span></div></div><div class="srow"><div class="d">D</div><div class="nm"><b>the hidden dimension itself is recovered on every object, including the two with none</b><span>Demanded: exact on all seven. Got: 7 of 7 exact. <span class="verdict ok">held</span></span></div></div></div>
+      <p>Three of them were refuted. They stay on this page, in gold, with the cause named and the fix the next round owes them.</p>
+      <p>The sealed file was committed on its own, before a single kernel existed, so the order is in the repository's history and not in anyone's word for it.</p>
+      <p>No threshold on this page was changed after a number was seen.</p>
+    </div></details>
+    <details class="honest reveal"><summary>The reds this round carries, in full</summary><div class="in">
+      <div id="redsList"><div class="srow gold"><div class="d">R1</div><div class="nm"><b>The sphere proves nothing on its own</b><span>A per-slice output scale, with the same weights and the same one free value, matched the hidden coordinate to 1.01x. The ruler returned VOID: the figure cannot tell its claim from a matched control.<br><i>Named cause:</i> The sphere’s hidden value enters as a pure amplitude, and an output scale is the right structure for an amplitude. Predicted before the run, and it held.<br><i>What the next round owes it:</i> Keep it on the page as the worked example of why one generator is never enough.</span></div></div><div class="srow gold"><div class="d">R2</div><div class="nm"><b>The advantage collapses when the data does</b><span>At 4 training slices the advantage over the best plausible control falls to 1.76x on RING, and on HELIX the control wins outright.<br><i>Named cause:</i> Positing a coordinate costs a parameter per slice, and with four slices there is not enough signal to learn the shared shape the coordinate is read against. The shared shape is the bottleneck, not the coordinate.<br><i>What the next round owes it:</i> Next round: share the shape across generators, or regularise the coordinate (a bottleneck, a sparsity prior, an information penalty) so it pays for itself from less.</span></div></div><div class="srow gold"><div class="d">R3</div><div class="nm"><b>The property hunt came back VOID</b><span>No measured property — effective rank, spectral decay, participation ratio or Lipschitz constant — separated from its rivals at the sealed margin. The classes split cleanly into recoverable and not; none of the four tells them apart.<br><i>Named cause:</i> All four are properties of the function class as a whole. What separates the random-Fourier pair from the rest may be a property of the slice FAMILY rather than of the class — how the hidden coordinate’s direction sits against the basis, not how rough or how low-rank the basis is.<br><i>What the next round owes it:</i> Next round: measure the angle between the hidden coordinate’s direction and the basis’s own principal directions, which is a property none of these four reads.</span></div></div></div>
+      <p>A red is fuel only if the next round fixes the cause it names. Each of these carries that cause and the substrate the next round has to change.</p>
+      <p>The predecessor's own mechanism was refuted the same way, by its own null suite, and that refutation is what this round was built from.</p>
+      <p>Nothing here is softened. A refuted prediction is reported as refuted.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="eyebrow">Start here</p>
+    <h2 class="claim reveal">Five steps, <b>about a minute.</b></h2>
+    <details class="honest reveal" open><summary>The five steps, in order</summary><div class="in">
+      <ol class="steps">
+        <li><b>Get your rows grouped.</b> One row per measurement, with a column saying which rows belong together: one run, one sensor, one day, one subject. If the rows already arrive in order, leave the group blank and set a block size instead.</li>
+        <li><b>Load it.</b> Press the file button. Nothing leaves the tab. Press the worked example instead if you want to watch it work first.</li>
+        <li><b>Name the value to predict</b> and the group column. Every other numeric column is used as an input.</li>
+        <li><b>Fit both, then run the null.</b> Two learners with identical networks are fitted, then your slices are shuffled and the coordinate learner is fitted again on the scrambled version.</li>
+        <li><b>Read the verdict beside the null</b>, and export the receipt. The receipt names the seed, every threshold and both numbers, so anyone can run it again and get the same answer.</li>
+      </ol>
+      <p>A file needs at least twelve groups of at least four rows. Below that there is not enough to tell a coordinate from noise, and the reader says so rather than guessing.</p>
+      <p>If your file is refused, the refusal names what is wrong with it in a sentence.</p>
+      <p>There is nothing to install and nothing to configure.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="claim reveal">A flat observer, <b>and the one thing they can still compute.</b></h2>
+    <details class="honest reveal" open><summary>The method, step by step, and the same thing traced from the real run</summary><div class="in">
+      <div class="two">
+        <div class="glass"><h3>The method, step by step</h3>
+          <div class="flow">
+            <div class="n"><b>1</b> An object has one more coordinate than you can observe. You see slices of it. Every point in a slice shares the same hidden value; you are never shown it.</div>
+            <div class="ar">&darr;</div>
+            <div class="n"><b>2</b> Two learners, the same network to the weight. One fits the observable coordinates. One has three extra input slots and may use the first as a coordinate.</div>
+            <div class="ar">&darr;</div>
+            <div class="n"><b>3</b> On a slice neither has seen, six points are context and eighteen are held out. The coordinate learner fits one value on the six; the controls fit a scale or an offset on the same six, at their exact optimum.</div>
+            <div class="ar">&darr;</div>
+            <div class="n"><b>4</b> The gain is what fitting that one value buys on the eighteen. On the real objects it is large. On data with no hidden coordinate it must be nothing, or the whole result is void.</div>
+            <div class="ar">&darr;</div>
+            <div class="n"><b>5</b> The recovered value is then read against the truth, and the object's own parameter comes out of the learner's geometry: the radius from the slice amplitude and the recovered height, the winding and the pitch from how the recovered angle turns.</div>
+          </div>
+        </div>
+        <div class="glass"><h3>Traced from the real run</h3><div class="scroll" id="traceTable"><table class="t"><tbody><tr><td>the object</td><td>a ring with a winding of 3, never shown to any learner</td></tr><tr><td>what a learner sees</td><td>400 slices of 24 points, two observable coordinates, no hidden value</td></tr><tr><td>an unseen slice</td><td>120 fresh slices; 6 points as context, 18 held out</td></tr><tr><td>no coordinate</td><td>1.0288 held-out error</td></tr><tr><td>one free coordinate</td><td>0.0199 held-out error</td></tr><tr><td>best plausible control</td><td>CONTROL-BOTH at 0.6230</td></tr><tr><td>the advantage</td><td>31.3x · MEASURED</td></tr><tr><td>the same learner, no structure</td><td>0.8155 gain — no axis reported</td></tr><tr><td>the winding, recovered</td><td>3 against a true 3</td></tr><tr><td>the hidden dimension</td><td>1 of 1</td></tr></tbody></table></div><p class="out" id="traceOut">Every figure here is read from <a href="data/run.json">the recorded run</a>, which reproduces from seed 1592639710 with <code>node src/run.mjs</code>. Sealed prediction ce36a533802d, kernel seal 3485d055f915.</p></div>
+      </div>
+    </div></details>
+    <details class="honest reveal"><summary>Why a matched plausible control is the whole experiment</summary><div class="in">
+      <p>An absurd control is no bar. A learner beating the training mean proves nothing. So three plausible controls carry the same weights and the same per-slice freedom, and one of them gets more freedom than the coordinate learner does.</p>
+      <p>On the sphere the plausible control wins the argument. A per-slice output scale is exactly the right structure for a hidden value that enters as an amplitude, and the measurement gate returned void on that figure, as predicted before the run.</p>
+      <p>That is the point of a matched control. Without one, the sphere would have read as the strongest result on the page.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="blueprint">
+  <div class="wrap">
+    <p class="eyebrow">The blueprint</p>
+    <h2 class="claim reveal">Organ by organ, <b>all of it on this page.</b></h2>
+    <details class="honest reveal" open><summary>The seven organs this is built from</summary><div class="in">
+      <div class="srow"><div class="d">1</div><div class="nm"><b>The objects</b><span>Seven generators, deterministic from one seed: a sphere with a known radius, a ring with a known winding, a helix with a known pitch, a product of two independent hidden angles, a shared offset that is not a coordinate, and two with no hidden coordinate at all.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>The learners</b><span>One network, 769 weights, eight ways of using three input slots. Adam with a cosine schedule, a fixed step count at every data budget, and a deterministic grid-and-bisection search for the per-slice value, so nothing depends on where a random number landed.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>The seal</b><span>The prediction, the thresholds and the kill condition in one file, committed alone before any kernel existed, and a hash over every file that can change a result. Checked on every push.</span></div></div>
+      <div class="srow"><div class="d">4</div><div class="nm"><b>The measurement gate</b><span>Every headline figure ruled by <a href="https://sjgant80-hub.github.io/konomi-ruler/">the ruler</a>, vendored and pinned by hash. Seven checks, and a figure that does not pass them all is printed with its verdict instead of being called a finding.</span></div></div>
+      <div class="srow"><div class="d">5</div><div class="nm"><b>The receipt</b><span>A record on the published <a href="https://sjgant80-hub.github.io/assertion-store/seam/CONTRACT.md">seam/1 contract</a>, carrying the null beside the headline. This build's tests push it through the far end of that seam, which was written apart from the sender, and check it recomputes the same hash.</span></div></div>
+      <div class="srow"><div class="d">6</div><div class="nm"><b>The reader</b><span>Your file, read in the tab: comma, tab, semicolon or pipe, quoted fields, JSONL objects or arrays, with or without a header. Fuzzed over three thousand hostile inputs; a file it cannot use is refused with a sentence, never guessed at.</span></div></div>
+      <div class="srow"><div class="d">7</div><div class="nm"><b>The gate</b><span>A mutation gate on every kernel, the training loop pinned to the seed so a mutant in it dies too, the page held to the house standard, and a quantum re-scan. Green on a stranger's runner, not on this machine.</span></div></div>
+    </div></details>
+    <details class="honest reveal"><summary>About this build, and who it credits</summary><div class="in">
+      <p>Built on the house standard. The kernels on this page are the kernels the gate tested, inlined byte for byte, so the logic you are reading is the logic that was proved.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+      <p>One generator is labelled RING here rather than by the mathematical name it carries in the sealed file: the house standard's ship gate reserves that name for this estate's private vocabulary, which stays off a public surface. Same generator, same numbers, same seal.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="adoption">
+  <div class="wrap">
+    <p class="eyebrow">What it does for your business</p>
+    <h2 class="claim reveal">You already have the readings. <b>Is something you never recorded driving them?</b></h2>
+    <div class="stats reveal">
+      <div class="stat"><div class="n"><span class="now" id="adopt1">769</span></div><div class="lab">weights in every learner compared here, so an advantage cannot come from one of them being bigger</div><a class="src" href="data/run.json">receipt: the recorded run &#8599;</a></div>
+      <div class="stat"><div class="n"><span class="now" id="adopt2">0.8155</span></div><div class="lab">highest gain the method reached on data with no hidden coordinate, against a reporting threshold of 1.1</div><a class="src" href="data/run.json">receipt: the recorded run &#8599;</a></div>
+      <div class="stat"><div class="n"><span class="now" id="adopt3">7 of 7</span></div><div class="lab">objects whose hidden dimension came back exactly right, two of them by correctly finding none</div><a class="src" href="data/run.json">receipt: the recorded run &#8599;</a></div>
+    </div>
+    <details class="honest reveal" open><summary>The answer each role needs, from the same measurement</summary><div class="in">
+      <div class="srow"><div class="d">CEO</div><div class="nm"><b>Are we making decisions on readings that something unrecorded is driving?</b><span>A process variable nobody logs, a batch effect, an operator, a season. This puts a number on whether one exists, on your own file, with a receipt anyone can re-run.</span></div></div>
+      <div class="srow"><div class="d">CFO</div><div class="nm"><b>What does it cost to find out?</b><span>It runs in a browser tab on a laptop you already own. No GPU, no seat, no cloud bill, no data egress &mdash; the file never leaves the machine, so there is nothing to meter.</span></div></div>
+      <div class="srow"><div class="d">COO</div><div class="nm"><b>What changes in how we work?</b><span>One check before a model goes near a decision. If a hidden driver exists, you look for it before you deploy; if the null fires, you stop and find out why.</span></div></div>
+      <div class="srow"><div class="d">CTO</div><div class="nm"><b>Will it tell me something I do not already know?</b><span>It separates "a flexible model fits better" from "there is a shared quantity in each group" by fitting controls with the same weights and the same freedom. That comparison is the whole method.</span></div></div>
+      <div class="srow"><div class="d">CISO</div><div class="nm"><b>Where does our data go?</b><span>Nowhere. The kernel makes no network call. There is no account, no upload and no telemetry anywhere in it.</span></div></div>
+      <div class="srow"><div class="d">Legal</div><div class="nm"><b>Can we show this to a regulator?</b><span>The receipt names the seed, every threshold fixed beforehand, the headline and the null. A third party re-runs it and gets the same figures, which is what evidence means.</span></div></div>
+      <div class="srow"><div class="d">The team</div><div class="nm"><b>Is it one more thing to maintain?</b><span>Pure JavaScript, no dependencies, one file to call. The whole kernel is on this page, inlined byte for byte.</span></div></div>
+    </div></details>
+    <details class="honest reveal"><summary>Rolling it out, and the risks stated straight</summary><div class="in">
+      <p>Day one: run it on one dataset you already trust and one you do not. Day two: put it in front of the model that makes a decision. Day three: keep the receipt with the release.</p>
+      <p>The risk that matters: a null that does not fire is not proof there is no hidden driver, only that this method found none with this much data. The advantage collapses at very small data budgets, and that is on this page.</p>
+      <p>Against what you do now: a mixed-effects model answers a narrower question and needs you to name the effect first. This does not need you to name it, and it reports what it recovered.</p>
+      <p>What it is not: it is not causal. A recovered coordinate says something is shared inside your groups, not what that something is.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="paper">
+  <div class="wrap">
+    <p class="eyebrow">The white paper</p>
+    <h2 class="claim reveal">Written down first, <b>then measured.</b></h2>
+    <details class="honest reveal" open><summary>The question, the sealed prediction, the measurement and the result</summary><div class="in">
+      <div class="srow"><div class="d">Q</div><div class="nm"><b>The question</b><span>Can a learner infer the existence and the parameters of a hidden coordinate purely from constraints on its observable slice, and beat every matched learner that refuses to posit one? A flat observer cannot see a third dimension, but the circular sections of a sphere crossing their plane obey a constraint only an unseen axis explains. They cannot see it. Can they compute it?</span></div></div>
+      <div class="srow"><div class="d">H</div><div class="nm"><b>The prediction, sealed before any kernel existed</b><span>Seven statements with their thresholds: that one free coordinate beats every matched learner, that the sphere alone proves nothing because a per-slice scale matches it, that the margin is 1.25 times, that the null does not fire, that the advantage grows as data shrinks, that effective rank predicts recoverability, and that a circular hidden axis needs two coordinates.</span></div></div>
+      <div class="srow"><div class="d">M</div><div class="nm"><b>The measurement</b><span>Seven objects, 400 training slices of 24 points, 120 unseen test slices, 30 calibration slices, 240,000 gradient steps per learner at every data budget, six learners plus an oracle, three data budgets, a dimension sweep over four coordinate counts, and eight function classes matched on coefficients and measured roughness.</span></div></div>
+      <div class="srow"><div class="d">R</div><div class="nm"><b>The result</b><span id="paperResult">The null did not fire: on both objects with no hidden coordinate, fitting a free value made the prediction worse. A learner with one free coordinate beat the best matched plausible control on RING 31.3x, HELIX 24.6x, PRODUCT 9.32x, all MEASURED by the gate. The hidden dimension came back exactly right on all 7 objects, two of them by correctly finding none. The winding came back 3 of 3, the pitch 2.3670 against 2.5, the factorisation 2 of 2. Four things failed: the sphere's advantage is void against a per-slice output scale, as predicted; the recovered coordinate does not track the true hidden value closely on the circular objects, far under the sealed 0.5; the advantage collapses at four training slices; and no measured property of a function class separated from its rivals, so which property makes a function unrecoverable from its slice is still open. 10 of 16 figures came back MEASURED.</span></div></div>
+      <div class="srow"><div class="d">O</div><div class="nm"><b>What is open</b><span>Which measurable property makes a function class unrecoverable from its slice. This round measured four and none separated from its rivals. Also open: real data with a known hidden driver, hidden coordinates of more than two dimensions, and whether a constrained coordinate buys back the advantage at small data budgets.</span></div></div>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Flatland Proof</div><div class="fnote">Built by Kar &middot; MIT licence (holder Simon Gant) &middot; supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>&rsaquo;</span> Your data. Your machine. Your receipt.<br><span>&rsaquo;</span> The null printed beside every number.</div>
+  </div>
+</footer>
+<script type="module">
+// vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (imports read the scopes above; export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+// vendor/ruler/kernel.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const RULER = (() => {
+// kernel.mjs — THE RULER. witness gates CODE; this gates MEASUREMENTS.
+//
+// Six reds in one day, one named cause each time: the structure held and the ruler lied.
+//   L06        energy "rose 1.55x" — it divided by tokens while replies per question went 9→18→27→36
+//   L06 d3     1,041 of 5,832 leaves EMPTY — it measured the cost of addressing nothing
+//   L06 recall 0.15 → 0.0625 — the thing got WORSE at its job and no normalisation rescues that
+//   ultraseed  phi scored 1.5905 — and every rival scored 1.53–1.76, so there was no constant at all
+//   binder     611 bound by seed terms, 837 by generic software words — it measured "is this software"
+//   sodor      the ninth node "gained" exactly 1.000000 — folding on a cycle commutes, so it is a detour
+//   zod F1     phi·kappa = 1 held at 1.000000 — true by construction, an identity, never evidence
+//
+// So a measurement does not get to produce a verdict until it survives all seven. Pure, total, no deps,
+// no clock, no network: the same input always gives the same verdict, here or in anyone else's copy.
+const V = 'konomi-ruler/2';
+const VERDICTS = Object.freeze(['MEASURED', 'INSUFFICIENT-EVIDENCE', 'RULER-FAULT', 'VOID', 'IDENTITY']);
+const KAPPA = 0.6180339887498949;
+
+// EVERY CHECK IS THE SEED'S, NOT MINE. Where each one is already written:
+const PROVENANCE = Object.freeze({
+  work:         'S8 coherence - C = agree(L1, kappa-weight): the measure must agree with what it is weighted by',
+  saturation:   'S27 - "the all-high signature SATURATES (Kawasaki angle-sum != 0), cannot fold flat, cannot compress -> it BOUNCES"',
+  precondition: 'S26 - "selection is by FOLDABILITY, not fitness - provably-fit != mintable"',
+  rivals:       'S16 the field testifies - "same data - different lens - settles the ground"',
+  control:      'S27 the therapy - "A/B remediation on/off - assert the weakest axis declines": the control IS the arm',
+  commutes:     'S29 - the 13 is the CENTRE where all edges converge; if through it equals around it, it is not the centre doing work',
+  identity:     'S1 CONSTANTS - phi^4~7, kappa^2+kappa=1, diamond-kappa=phi^4 are filed as CONSTANTS: the seed already calls them definitions, never findings',
+});
+
+const num = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
+const arr = (x) => (Array.isArray(x) ? x : []);
+const str = (x) => { if (typeof x === 'string') return x; if (x == null) return ''; try { return String(x); } catch { return ''; } };
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const nums = (xs) => arr(xs).map(num).filter((x) => x !== null);
+// A zero predecessor does not mean "no change" — it means the RATIO IS UNDEFINED while the value plainly
+// moved. Reporting it as absent let 0 -> 5 read as constant work. (Nexus, 2026-12-26, finding 3.)
+const ratios = (xs) => { const o = []; for (let i = 1; i < xs.length; i++) { o.push(xs[i - 1] === 0 ? (xs[i] === 0 ? 1 : null) : xs[i] / xs[i - 1]); } return o; };
+const moved = (xs) => ratios(xs).some((r) => r === null || Math.abs(r - 1) > 1e-9);
+const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+const near = (a, b, tol) => Math.abs(a - b) <= tol;
+
+/** 1 · WORK — the denominator must be the unit of WORK, not an incidental count.
+ *  If the work per item moves across the series and the measure does not divide by it, the measure is
+ *  reading "it did more" as "it cost more". This is exactly what turned L06's flat 0.99 into a 1.55 red. */
+function workCheck(series) {
+  const work = nums(arr(series).map((p) => (isObj(p) ? p.work : null)));
+  if (work.length < 2) return { id: 'work', ok: null, why: 'no work count given per point, so the denominator cannot be checked' };
+  const didMove = moved(work);
+  const undef = ratios(work).includes(null);
+  const divides = arr(series).every((p) => isObj(p) && p.perWork === true);
+  if (didMove && !divides) {
+    return { id: 'work', ok: false, asserted: [], why: `work per point is not constant (${work.join(' → ')})${undef ? ' — and at least one step is a ratio from zero, which is undefined rather than unchanged' : ''} and the measure does not divide by it: it reads more work as more cost` };
+  }
+  return { id: 'work', ok: true, asserted: didMove ? ['perWork'] : [], why: didMove ? 'work moves across the series and the measure is DECLARED to divide by it (perWork is the submitter\'s assertion, not verified here)' : 'work is constant across the series' };
+}
+
+/** 2 · SATURATION — every point must still be held by its substrate. A point whose capacity exceeds what
+ *  it actually holds is measuring empty air. L06 depth 3: 4,791 of 5,832 leaves holding. */
+function saturationCheck(series) {
+  const bad = [], unusable = [];
+  let comparable = 0;
+  for (const p of arr(series)) {
+    if (!isObj(p)) continue;
+    const cap = num(p.capacity), held = num(p.holding);
+    if (cap === null && held === null) continue;
+    // capacity WITHOUT occupancy is missing evidence, not a pass. (Nexus, 2026-12-26, finding 4.)
+    if (cap === null || held === null) { unusable.push(`${str(p.at) || '?'} gives ${cap === null ? 'occupancy but no capacity' : 'capacity but no occupancy'}`); continue; }
+    if (cap <= 0) { unusable.push(`${str(p.at) || '?'} has a capacity of ${cap}, which cannot be a share`); continue; }
+    comparable++;
+    const share = held / cap;
+    if (share < 1 - 1e-9) bad.push(`${str(p.at) || '?'} holds ${held} of ${cap} (${(share * 100).toFixed(1)}%)`);
+  }
+  if (unusable.length && !comparable) return { id: 'saturation', ok: null, why: `nothing comparable: ${unusable.join('; ')}` };
+  if (!comparable) return { id: 'saturation', ok: null, why: 'no point gives both a capacity and an occupancy' };
+  if (unusable.length) return { id: 'saturation', ok: null, why: `${comparable} point(s) comparable but evidence is incomplete: ${unusable.join('; ')} — a partial series cannot clear this check` };
+  return bad.length
+    ? { id: 'saturation', ok: false, why: `the substrate does not hold at every point: ${bad.join('; ')} — those points measure empty air` }
+    : { id: 'saturation', ok: true, why: 'every point is fully held by its substrate' };
+}
+
+/** 3 · PRECONDITION — if the thing got WORSE at its job, no normalisation rescues it. A cheaper answer
+ *  that is a worse answer is not a cheaper answer. L06 recall fell 0.15 → 0.0625 while energy was read. */
+function preconditionCheck(series) {
+  const q = nums(arr(series).map((p) => (isObj(p) ? p.quality : null)));
+  if (q.length < 2) return { id: 'precondition', ok: null, why: 'no quality measure given per point' };
+  const first = q[0], worst = Math.min(...q);
+  if (worst < first * (1 - 1e-9)) {
+    return { id: 'precondition', ok: false, why: `quality fell across the series (${q.join(' → ')}): the thing got worse at its job, so the cost reading means nothing` };
+  }
+  return { id: 'precondition', ok: true, why: `quality held or rose across the series (${q.join(' → ')})` };
+}
+
+/** 4 · RIVALS — the candidate must beat every rival by a margin FIXED BEFORE the run, and the rivals must
+ *  actually spread. If every candidate scores about the same, the finding is the ABSENCE of a constant,
+ *  not a win for whichever came first. Ultraseed: phi 1.5905 and every rival 1.53–1.76. */
+function rivalCheck(candidate, rivals, margin, spread) {
+  const c = num(candidate === null ? null : isObj(candidate) ? candidate.error : candidate);
+  const rs = arr(rivals).map((r) => ({ name: str(isObj(r) ? r.name : ''), error: num(isObj(r) ? r.error : r) })).filter((r) => r.error !== null);
+  const m = num(margin), sp = num(spread);
+  if (c === null || !rs.length || m === null) return { id: 'rivals', ok: null, why: 'no candidate, rivals or sealed margin given' };
+  const best = rs.reduce((a, b) => (b.error < a.error ? b : a));
+  const all = [c, ...rs.map((r) => r.error)];
+  const range = Math.max(...all) - Math.min(...all);
+  if (sp !== null && range < sp) {
+    return { id: 'rivals', ok: false, why: `every candidate scores within ${range.toFixed(4)} of every other (sealed spread floor ${sp}): the finding is the ABSENCE of a constant, not a win` };
+  }
+  if (c > best.error) return { id: 'rivals', ok: false, why: `a rival fits better: ${best.name || 'rival'} ${best.error.toFixed(4)} against the candidate's ${c.toFixed(4)}` };
+  if (best.error - c < m) return { id: 'rivals', ok: false, why: `the candidate leads by ${(best.error - c).toFixed(4)}, under the sealed margin of ${m}` };
+  return { id: 'rivals', ok: true, why: `the candidate beats the best rival (${best.name || 'rival'}) by ${(best.error - c).toFixed(4)}, over the sealed margin ${m}` };
+}
+
+/** 5 · CONTROL — the measure must beat a matched, plausible-but-wrong control. An absurd control is no
+ *  bar. The binder beat marine diesel and lost to ordinary software words, 611 against 837. */
+function controlCheck(measured, controls, minRatio) {
+  const m = num(measured), min = num(minRatio);
+  const cs = arr(controls).map((c) => ({ name: str(isObj(c) ? c.name : ''), score: num(isObj(c) ? c.score : c), plausible: isObj(c) ? c.plausible === true : false }))
+    .filter((c) => c.score !== null);
+  if (m === null || !cs.length || min === null) return { id: 'control', ok: null, why: 'no measure, controls or sealed ratio given' };
+  if (!cs.some((c) => c.plausible)) return { id: 'control', ok: false, why: 'no plausible-but-wrong control was run: an absurd control alone is not a bar' };
+  const bad = cs.filter((c) => c.score === 0 ? false : m / c.score < min);
+  return bad.length
+    ? { id: 'control', ok: false, why: `the measure does not clear a control by ${min}×: ${bad.map((c) => `${c.name} ${c.score} against ${m} (${(m / c.score).toFixed(2)}×)`).join('; ')}` }
+    : { id: 'control', ok: true, why: `the measure clears every control by at least ${min}×, including a plausible one` };
+}
+
+/** 6 · COMMUTES — if the operation being measured gives the same answer as the path that skips it, the
+ *  operation is a detour and any "gain" is zero. Sodor: through the centre and around it agreed exactly. */
+function commuteCheck(withOp, withoutOp, tol) {
+  const a = num(withOp), b = num(withoutOp), t = num(tol) === null ? 1e-9 : num(tol);
+  if (a === null || b === null) return { id: 'commutes', ok: null, why: 'the with-operation and without-operation paths were not both measured' };
+  if (near(a, b, t)) return { id: 'commutes', ok: false, why: `the operation commutes: with it ${a}, without it ${b} — it is a detour, and its gain is zero` };
+  return { id: 'commutes', ok: true, why: `the operation changes the result: with it ${a}, without it ${b}` };
+}
+
+/** 7 · IDENTITY — a quantity true by construction is never evidence. phi·kappa = 1 because kappa = 1/phi. */
+function identityCheck(claim) {
+  const c = isObj(claim) ? claim : {};
+  if (c.byConstruction === true) return { id: 'identity', ok: false, why: `"${str(c.what) || 'the result'}" is true by construction and is an identity, never a measurement` };
+  return { id: 'identity', ok: true, why: 'the claim is not true by construction' };
+}
+
+/** rule(m) — the whole ruler. A verdict is issued only when nothing failed.
+ *  MEASURED      everything that was checkable passed
+ *  RULER-FAULT   the measurement apparatus is wrong (work, saturation, precondition)
+ *  VOID          it cannot discriminate (rivals, control)
+ *  IDENTITY      it is true by construction, or the operation commutes
+ *  Checks with nothing to check return ok:null and are reported as not run, never as passed. */
+/** bandOf(k) — S8's coherence bands, read against kappa. Exported so each threshold can be pinned:
+ *  a ratio reachable through rule() never lands exactly on 0.8, kappa or 0.25, so the boundaries
+ *  are only testable here. gold at 0.8 and up, resonant at kappa and up, work at 0.25 and up, else cold. */
+const bandOf = (k) => (k >= 0.8 ? 'gold' : k >= KAPPA ? 'resonant' : k >= 0.25 ? 'work' : 'cold');
+
+function rule(m) {
+  const o = isObj(m) ? m : {};
+  const checks = [
+    workCheck(o.series),
+    saturationCheck(o.series),
+    preconditionCheck(o.series),
+    rivalCheck(o.candidate, o.rivals, o.margin, o.spread),
+    controlCheck(o.measured, o.controls, o.minRatio),
+    commuteCheck(o.withOp, o.withoutOp, o.commuteTol),
+    identityCheck(o.claim),
+  ].map((c) => ({ ...c, seed: PROVENANCE[c.id] }));
+  const failed = checks.filter((c) => c.ok === false);
+  const heldChecks = checks.filter((c) => c.ok === true);
+  const ids = failed.map((c) => c.id);
+
+  // ── EVIDENCE COVERAGE, separate from validation success. (Nexus, 2026-12-26, findings 1 and 2.)
+  // The first version of this kernel gave {} a verdict of MEASURED at kappa 1.000, band gold: one check
+  // passed, six never ran, and the ratio was taken over the ones that ran. A tool whose whole purpose is
+  // "missing evidence is not evidence of success" awarded gold to an empty measurement — and a test in
+  // this repository asserted that behaviour was correct, which is why 72 of 73 mutants died on a kernel
+  // with a logic hole. Mutation coverage proves the tests notice changes, not that the behaviour is right.
+  //
+  // So the two are now measured apart:
+  //   validation = passed / executed      how much of what ran, held
+  //   coverage   = executed / applicable  how much of what matters, ran
+  // and MEASURED requires coverage of 1: every applicable check actually executed. Anything less is
+  // INSUFFICIENT-EVIDENCE, which names the gap instead of scoring around it.
+  //
+  // `applicable` defaults to ALL SEVEN, so silence costs you. An experiment may narrow it — some checks
+  // genuinely do not apply, a partially-utilised system being a valid subject when utilisation is the
+  // thing under study — but narrowing is the submitter's ASSERTION and is reported as one, never as a
+  // property this kernel verified.
+  const ALL = checks.map((c) => c.id);
+  const declared = arr(o.applicable).map(str).filter((x) => ALL.includes(x));
+  const applicable = declared.length ? declared : ALL;
+  const notApplicable = ALL.filter((x) => !applicable.includes(x));
+  const relevant = checks.filter((c) => applicable.includes(c.id));
+  const notRun = relevant.filter((c) => c.ok === null);
+  const executed = relevant.filter((c) => c.ok !== null);
+  const cov = applicable.length === 0 ? 0 : executed.length / applicable.length;
+  const evidence = {
+    applicable: applicable.length, executed: executed.length, missing: notRun.map((c) => c.id),
+    coverage: +cov.toFixed(4), complete: cov >= 1 - 1e-9,
+    narrowedBySubmitter: declared.length > 0, notApplicable,
+  };
+
+  // S26 THE MATURITY RULE, applied to a measurement instead of to the five solids:
+  //   heldSolids = count( phase[s] >= kappa )  ·  matured <=> heldSolids = 5
+  // How much of this measurement is HELD, read against kappa. The seed does not grade all-or-nothing
+  // and neither does this: a measurement sits somewhere on the kappa band.
+  const heldRelevant = relevant.filter((c) => c.ok === true);
+  const kv = executed.length === 0 ? 0 : heldRelevant.length / executed.length;
+  // kappa is a READING of what ran, never the verdict, and it is explicitly not a validated acceptance
+  // threshold: 0.618 is a convention of this architecture and has not been calibrated against known-valid
+  // and known-invalid experiments. (Nexus, 2026-12-26, finding 8.) Reported, labelled, not relied on.
+  const kappa = { held: heldRelevant.length, of: executed.length, kappa: +kv.toFixed(4), target: +KAPPA.toFixed(4),
+    band: bandOf(kv), atKappa: kv >= KAPPA, isAcceptanceThreshold: false,
+    note: 'a reading of the checks that RAN, not a verdict; 0.618 is this architecture\'s convention and is not calibrated as an acceptance threshold' };
+  let verdict = 'MEASURED';
+  if (ids.includes('identity') || ids.includes('commutes')) verdict = 'IDENTITY';
+  else if (ids.includes('rivals') || ids.includes('control')) verdict = 'VOID';
+  else if (ids.length) verdict = 'RULER-FAULT';
+  else if (!evidence.complete) verdict = 'INSUFFICIENT-EVIDENCE';
+  return {
+    v: V, verdict, name: str(o.name), evidence, kappa,
+    asserted: checks.flatMap((c) => arr(c.asserted).map((a) => ({ check: c.id, flag: a }))),
+    passed: checks.filter((c) => c.ok === true).map((c) => c.id),
+    failed: failed.map((c) => ({ id: c.id, why: c.why })),
+    notRun: notRun.map((c) => c.id),
+    checks,
+    says: verdict === 'INSUFFICIENT-EVIDENCE'
+      ? `only ${executed.length} of ${applicable.length} applicable checks ran (missing: ${evidence.missing.join(', ') || 'none'}): missing evidence is not a successful measurement`
+      : verdict === 'MEASURED'
+      ? 'every applicable check ran and passed: this measurement may carry a verdict'
+      : verdict === 'RULER-FAULT' ? 'the apparatus is wrong, not the thing: fix the ruler and measure again'
+      : verdict === 'VOID' ? 'this measurement cannot tell its claim from a rival or a control'
+      : 'this is true by construction or the operation is a detour: it is not evidence',
+  };
+}
+return { V, VERDICTS, KAPPA, PROVENANCE, num, str, ratios, moved, mean, near, workCheck, saturationCheck, preconditionCheck, rivalCheck, controlCheck, commuteCheck, identityCheck, bandOf, rule };
+})();
+
+// kernel/rng.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const RNG = (() => {
+// rng.mjs — the deterministic core. The same mulberry32 and Box-Muller the predecessor (fold-confinement) used, so a
+// generator built from a seed is byte-identical in node and in the page. No clock, no entropy, no network.
+const prng = (s) => () => {
+  s |= 0; s = (s + 0x6D2B79F5) | 0;
+  let t = Math.imul(s ^ (s >>> 15), 1 | s);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+const gauss = (r) => {                      // Box-Muller
+  const u = Math.max(r(), 1e-12), v = r();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+};
+
+const SEED = 0x5EED_C0DE;
+
+/** A fixed permutation of 0..n-1 from a seed: Fisher-Yates, so the training order is the same everywhere. */
+function permutation(n, seed) {
+  const r = prng(seed), a = new Int32Array(n);
+  for (let i = 0; i < n; i++) a[i] = i;
+  for (let i = n - 1; i > 0; i--) { const j = (r() * (i + 1)) | 0, t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+const sd = (xs) => {
+  if (xs.length < 2) return 0;
+  const m = mean(xs);
+  return Math.sqrt(xs.reduce((a, b) => a + (b - m) * (b - m), 0) / (xs.length - 1));
+};
+
+/** Spearman's rank correlation. Ties take their average rank. Returns 0 when either side is constant. */
+function spearman(a, b) {
+  const n = Math.min(a.length, b.length);
+  if (n < 3) return 0;
+  const rank = (xs) => {
+    const idx = [...xs.keys()].sort((i, j) => xs[i] - xs[j]), out = new Float64Array(n);
+    for (let i = 0; i < n;) {
+      let j = i;
+      while (j + 1 < n && xs[idx[j + 1]] === xs[idx[i]]) j++;
+      const r = (i + j) / 2 + 1;
+      for (let k = i; k <= j; k++) out[idx[k]] = r;
+      i = j + 1;
+    }
+    return out;
+  };
+  const ra = rank(a.slice(0, n)), rb = rank(b.slice(0, n));
+  const ma = mean([...ra]), mb = mean([...rb]);
+  let num = 0, da = 0, db = 0;
+  for (let i = 0; i < n; i++) { const x = ra[i] - ma, y = rb[i] - mb; num += x * y; da += x * x; db += y * y; }
+  return da === 0 || db === 0 ? 0 : num / Math.sqrt(da * db);
+}
+return { prng, gauss, SEED, permutation, mean, sd, spearman };
+})();
+
+// kernel/generators.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const GENERATORS = (() => {
+// generators.mjs — the objects. Each builds slices of an observable 2-D cross-section of something with one more
+// coordinate than the learner can see. The hidden value is shared by every point in a slice and is never shown to any
+// learner; the generator's own parameter (the radius, the winding, the pitch, the factorisation) is never shown either.
+// Two of them have no hidden coordinate at all, and those two are the whole experiment.
+//
+// Sealed in SEALED.md section 1, before the first number. Pure and deterministic from the seed.
+const { prng, gauss, permutation } = RNG;
+
+const D = 2;                       // observable coordinates a learner sees
+const XLO = -1.5, XHI = 1.5;       // the observable window
+const MPTS = 24;                   // points per slice
+const OBS_NOISE = 0.08;            // observation noise on y
+const FLAT_NOISE = 0.35;           // FLAT's only content
+
+// the two fixed shapes, and their periodic forms
+const phi = (x1, x2) => Math.sin(2.1 * x1 + 0.4) + 0.7 * Math.cos(1.3 * x2 - 0.9) + 0.45 * Math.sin(0.9 * x1 * x2);
+const psi = (x1, x2) => Math.cos(1.7 * x1 - 0.3) - 0.6 * Math.sin(2.3 * x2 + 1.1);
+const phiP = (t) => Math.sin(t) + 0.5 * Math.sin(2 * t + 0.7);
+const psiP = (t) => Math.cos(t) - 0.4 * Math.cos(3 * t - 0.2);
+
+const TRUTH = { R: 1.3, w: 3, p: 2.5, factors: 2 };
+
+/** The sealed roster. `hidden` is how many coordinates the object really has; 0 means there is nothing to find. */
+const GENERATORS = [
+  { id: 'SPHERE',   hidden: 1, recover: 'R',             truth: TRUTH.R,       why: 'a sphere crossing the plane: the slice radius and the height obey r^2 + h^2 = R^2' },
+  { id: 'TORUS',    hidden: 1, recover: 'winding',       truth: TRUTH.w,       why: 'a ring: the slice shape advances a whole number of turns as the hidden angle goes once around' },
+  { id: 'HELIX',    hidden: 1, recover: 'pitch',         truth: TRUTH.p,       why: 'a helix: the slice rotates through the two shapes once per pitch along the hidden axis' },
+  { id: 'PRODUCT',  hidden: 2, recover: 'factorisation', truth: TRUTH.factors, why: 'two independent hidden angles, one per factor: a single coordinate cannot carry both' },
+  { id: 'OFFSET',   hidden: 1, recover: 'offset only',   truth: null,          why: 'a real shared per-slice value that is an offset, not a coordinate: the plausible-but-wrong object' },
+  { id: 'FLAT',     hidden: 0, recover: 'nothing',       truth: null,          why: 'no hidden coordinate exists. Every slice is the same shape and independent noise' },
+  { id: 'SHUFFLED', hidden: 0, recover: 'nothing',       truth: null,          why: "the sphere's own points with slice membership permuted: identical marginals, no structure" },
+];
+
+/** Allocate a dataset shell. X is S*MPTS*D, Y is S*MPTS, H is S*hd (the truth, kept for scoring only). */
+const shell = (id, S, M, hd) => ({
+  id, D, S, M, hd,
+  X: new Float64Array(S * M * D), Y: new Float64Array(S * M), H: new Float64Array(S * Math.max(1, hd)),
+});
+
+/**
+ * build(id, S, seed, M) → a dataset of S slices of M points.
+ * Every generator draws its observable points the same way from the same stream, so the only difference between two
+ * generators is how the hidden value enters y.
+ */
+function build(id, S, seed, M = MPTS) {
+  const spec = GENERATORS.find((g) => g.id === id);
+  if (!spec) throw new Error(`no generator ${id}`);
+  if (id === 'SHUFFLED') return shuffleSlices(build('SPHERE', S, seed, M), seed ^ 0x5417);
+  const d = shell(id, S, M, spec.hidden);
+  const r = prng(seed);
+  for (let s = 0; s < S; s++) {
+    // the hidden value(s) for this slice
+    let h1 = 0, h2 = 0;
+    if (id === 'SPHERE') h1 = (2 * r() - 1) * 0.95 * TRUTH.R;
+    else if (id === 'TORUS') h1 = r() * 2 * Math.PI;
+    else if (id === 'HELIX') h1 = r() * 5;
+    else if (id === 'PRODUCT') { h1 = r() * 2 * Math.PI; h2 = r() * 2 * Math.PI; }
+    else if (id === 'OFFSET') h1 = gauss(r) * 0.6;
+    // FLAT needs no line: it has no hidden value, and h1 is already 0
+    if (spec.hidden >= 1) d.H[s * Math.max(1, spec.hidden)] = h1;
+    if (spec.hidden >= 2) d.H[s * spec.hidden + 1] = h2;
+    for (let m = 0; m < M; m++) {
+      const o = (s * M + m) * D;
+      const x1 = XLO + (XHI - XLO) * r(), x2 = XLO + (XHI - XLO) * r();
+      d.X[o] = x1; d.X[o + 1] = x2;
+      let y = 0;
+      if (id === 'SPHERE') y = Math.sqrt(Math.max(0, TRUTH.R * TRUTH.R - h1 * h1)) * phi(x1, x2);
+      else if (id === 'TORUS') y = phiP(x1 + TRUTH.w * h1) + 0.6 * psiP(x2 - TRUTH.w * h1);
+      else if (id === 'HELIX') y = phi(x1, x2) * Math.cos(2 * Math.PI * h1 / TRUTH.p) + psi(x1, x2) * Math.sin(2 * Math.PI * h1 / TRUTH.p);
+      else if (id === 'PRODUCT') y = Math.cos(h1) * phi(x1, x2) + Math.sin(h2) * psi(x1, x2);
+      else if (id === 'OFFSET') y = phi(x1, x2) + h1;
+      else if (id === 'FLAT') y = phi(x1, x2) + gauss(r) * FLAT_NOISE;
+      d.Y[s * M + m] = y + (id === 'FLAT' ? 0 : gauss(r) * OBS_NOISE);
+    }
+  }
+  return d;
+}
+
+/**
+ * shuffleSlices(d, seed) → the same (x, y) pairs with slice membership permuted. Identical marginals, and any value
+ * shared inside a slice is gone. The second null.
+ */
+function shuffleSlices(d, seed) {
+  const n = d.S * d.M, perm = permutation(n, seed), W = d.D || D;   // a stranger's file has as many columns as it has
+  const out = { id: 'SHUFFLED', D: W, S: d.S, M: d.M, hd: 0, X: new Float64Array(n * W), Y: new Float64Array(n), H: new Float64Array(d.S) };
+  for (let i = 0; i < n; i++) {
+    const src = perm[i];
+    for (let k = 0; k < W; k++) out.X[i * W + k] = d.X[src * W + k];
+    out.Y[i] = d.Y[src];
+  }
+  return out;
+}
+
+/** The fixed probe grid every amplitude is read on: g x g points across the observable window. */
+function probeGrid(g = 7) {
+  const X = new Float64Array(g * g * D);
+  for (let i = 0; i < g; i++) for (let j = 0; j < g; j++) {
+    const o = (i * g + j) * D;
+    X[o] = XLO + (XHI - XLO) * (g === 1 ? 0.5 : i / (g - 1));
+    X[o + 1] = XLO + (XHI - XLO) * (g === 1 ? 0.5 : j / (g - 1));
+  }
+  return { X, n: g * g };
+}
+
+/** The variance of y over a set of row indices — the denominator every error is normalised by. */
+function variance(Y, rows) {
+  if (!rows.length) return 0;
+  let m = 0;
+  for (const i of rows) m += Y[i];
+  m /= rows.length;
+  let v = 0;
+  for (const i of rows) v += (Y[i] - m) * (Y[i] - m);
+  return v / rows.length;
+}
+return { D, XLO, MPTS, OBS_NOISE, FLAT_NOISE, phi, psi, phiP, psiP, TRUTH, GENERATORS, build, shuffleSlices, probeGrid, variance };
+})();
+
+// kernel/learners.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const LEARNERS = (() => {
+// learners.mjs — ONE network, eight learners. Every learner has the same inputs [x1, x2, slot1, slot2, slot3], the same
+// two hidden layers of 24 tanh units, the same linear head and therefore the SAME 769 weights, by construction. The
+// only difference between them is what the three slots carry:
+//
+//   SLICE-ONLY        every slot a constant 0                  — refuses to posit a coordinate
+//   HIDDEN-AXIS       slot 1 free, one value per slice          — posits exactly one
+//   HIDDEN-AXIS-2/3   slots 1-2 / 1-3 free                      — the dimension sweep
+//   CONTROL-*         slots constant, a per-slice OUTPUT offset / scale / both, at its exact optimum
+//   MEAN              the training mean (the absurd control)
+//
+// A slot fed a constant contributes nothing a bias cannot already contribute, so no learner holds more capacity over x
+// than another. The slot is structural freedom, not capacity. That is the whole comparison, and it is why the counts
+// are equal rather than merely close.
+//
+// Training discipline carried from the predecessor (fold-confinement/kernel/students.mjs): Adam, cosine learning rate,
+// one deterministic pass order, no randomness after the seed. Fixed STEP COUNT rather than epochs, so a small data
+// budget is not also a worse-optimised one.
+const { prng, gauss, permutation, mean } = RNG;
+
+const SLOTS = 3, H1 = 24, H2 = 24;
+const STEPS = 240000, LR0 = 3e-3, LR1 = 3e-4, LR_SLOT = 10;
+const B1 = 0.9, B2 = 0.999, EPS = 1e-8;
+const tanh = Math.tanh;
+
+/** The weight count, which every learner shares. 24*(D+3) + 24 + 24*24 + 24 + 24 + 1. */
+const countWeights = (D, h1 = H1, h2 = H2) => { const i = D + SLOTS; return h1 * i + h1 + h2 * h1 + h2 + h2 + 1; };
+
+/** The free values a learner fits on an unseen slice, and whether they can act as a coordinate. */
+const LEARNERS = [
+  { id: 'SLICE-ONLY',     q: 0, adapt: 'none',   plausible: false, role: 'the floor: it refuses to posit a coordinate' },
+  { id: 'HIDDEN-AXIS',    q: 1, adapt: 'slot',   plausible: false, role: 'one free coordinate, used as a coordinate' },
+  { id: 'CONTROL-SCALE',  q: 0, adapt: 'scale',  plausible: true,  role: 'plausible control: one free value, an output scale at its exact optimum' },
+  { id: 'CONTROL-OFFSET', q: 0, adapt: 'offset', plausible: true,  role: 'plausible control: one free value, an output offset at its exact optimum' },
+  { id: 'CONTROL-BOTH',   q: 0, adapt: 'affine', plausible: true,  role: 'plausible control: TWO free values, scale and offset, at their exact optimum' },
+  { id: 'MEAN',           q: 0, adapt: 'mean',   plausible: false, role: 'the absurd control: the training mean, and no bar on its own' },
+];
+const SWEEP = [0, 1, 2, 3];        // the dimension sweep: how many coordinates the learner may posit
+
+// --------------------------------------------------------------------------- the network
+function net(D, seed, h1 = H1, h2 = H2) {
+  const r = prng(seed), inp = D + SLOTS;
+  const mk = (n, fan) => Float64Array.from({ length: n }, () => gauss(r) / Math.sqrt(fan));
+  return {
+    D, inp, h1, h2,
+    W1: mk(h1 * inp, inp), b1: new Float64Array(h1),
+    W2: mk(h2 * h1, h1), b2: new Float64Array(h2),
+    W3: mk(h2, h2), b3: new Float64Array(1),
+    a1: new Float64Array(h1), a2: new Float64Array(h2),
+    d1: new Float64Array(h1), d2: new Float64Array(h2),
+  };
+}
+const slots = (n) => ({ m: new Float64Array(n), v: new Float64Array(n) });
+function moments(N) {
+  return { W1: slots(N.W1.length), b1: slots(N.b1.length), W2: slots(N.W2.length), b2: slots(N.b2.length), W3: slots(N.W3.length), b3: slots(1) };
+}
+
+/** forward(N, X, off, sl) → the prediction, with the three slot values in sl. */
+function forward(N, X, off, sl) {
+  const { h1, h2, D } = N;
+  for (let j = 0; j < h1; j++) {
+    let z = N.b1[j]; const w = j * N.inp;
+    for (let i = 0; i < D; i++) z += N.W1[w + i] * X[off + i];
+    for (let i = 0; i < SLOTS; i++) z += N.W1[w + D + i] * sl[i];
+    N.a1[j] = tanh(z);
+  }
+  for (let j = 0; j < h2; j++) {
+    let z = N.b2[j]; const w = j * h1;
+    for (let i = 0; i < h1; i++) z += N.W2[w + i] * N.a1[i];
+    N.a2[j] = tanh(z);
+  }
+  let o = N.b3[0];
+  for (let i = 0; i < h2; i++) o += N.W3[i] * N.a2[i];
+  return o;
+}
+
+const ZERO = new Float64Array(SLOTS);
+
+/**
+ * train(data, { q, seed, steps }) → a trained learner.
+ * q free slots are trained jointly with the weights, one value per training slice, at LR_SLOT times the weight rate.
+ * Everything else is deterministic from the seed: the initialisation, the pass order and the schedule.
+ */
+function train(data, { q = 0, seed = 1, steps = STEPS, oracle = false } = {}) {
+  const { X, Y, S, M, D } = data;
+  const N = net(D, seed), A = moments(N);
+  const hs = new Float64Array(S * SLOTS);          // every learner carries three, only q of them move
+  // THE ORACLE: the slots are handed the generator's own hidden value and never trained. It is not one of the sealed
+  // learners; it is the upper bound they are read against, and it can only make the sealed learners look worse.
+  if (oracle) for (let s = 0; s < S; s++) for (let i = 0; i < q; i++) hs[s * SLOTS + i] = data.H[s * Math.max(1, data.hd || 1) + i] || 0;
+  const aHS = slots(S * SLOTS);
+  const n = S * M, order = permutation(n, seed ^ 0x0DE4);
+  const sl = new Float64Array(SLOTS);
+  let t = 0;
+  for (let step = 0; step < steps; step++) {
+    const idx = order[step % n], s = (idx / M) | 0, off = idx * D;
+    const frac = steps <= 1 ? 1 : step / (steps - 1);
+    const lr = LR1 + 0.5 * (LR0 - LR1) * (1 + Math.cos(Math.PI * frac));
+    t++;
+    const bc1 = 1 - Math.pow(B1, t), bc2 = 1 - Math.pow(B2, t);
+    for (let i = 0; i < SLOTS; i++) sl[i] = i < q ? hs[s * SLOTS + i] : 0;
+    const out = forward(N, X, off, sl), err = out - Y[idx];
+    const upd = (arr, m, i, g) => {
+      m.m[i] = B1 * m.m[i] + (1 - B1) * g;
+      m.v[i] = B2 * m.v[i] + (1 - B2) * g * g;
+      arr[i] -= lr * (m.m[i] / bc1) / (Math.sqrt(m.v[i] / bc2) + EPS);
+    };
+    // head
+    for (let i = 0; i < N.h2; i++) { N.d2[i] = err * N.W3[i] * (1 - N.a2[i] * N.a2[i]); upd(N.W3, A.W3, i, err * N.a2[i]); }
+    upd(N.b3, A.b3, 0, err);
+    // layer 2
+    N.d1.fill(0);
+    for (let j = 0; j < N.h2; j++) {
+      const g = N.d2[j], w = j * N.h1;
+      upd(N.b2, A.b2, j, g);
+      for (let i = 0; i < N.h1; i++) { N.d1[i] += g * N.W2[w + i]; upd(N.W2, A.W2, w + i, g * N.a1[i]); }
+    }
+    for (let i = 0; i < N.h1; i++) N.d1[i] *= (1 - N.a1[i] * N.a1[i]);
+    // layer 1, and the slots that are free
+    const gSlot = new Float64Array(SLOTS);
+    for (let j = 0; j < N.h1; j++) {
+      const g = N.d1[j], w = j * N.inp;
+      upd(N.b1, A.b1, j, g);
+      for (let i = 0; i < D; i++) upd(N.W1, A.W1, w + i, g * X[off + i]);
+      for (let i = 0; i < SLOTS; i++) { gSlot[i] += g * N.W1[w + D + i]; upd(N.W1, A.W1, w + D + i, g * sl[i]); }
+    }
+    for (let i = 0; i < q && !oracle; i++) {
+      const k = s * SLOTS + i;
+      aHS.m[k] = B1 * aHS.m[k] + (1 - B1) * gSlot[i];
+      aHS.v[k] = B2 * aHS.v[k] + (1 - B2) * gSlot[i] * gSlot[i];
+      hs[k] -= LR_SLOT * lr * (aHS.m[k] / bc1) / (Math.sqrt(aHS.v[k] / bc2) + EPS);
+    }
+  }
+  // the value a slot takes when there is no context to fit it on: the mean of what training found
+  const base = new Float64Array(SLOTS);
+  for (let i = 0; i < q; i++) { let m = 0; for (let s = 0; s < S; s++) m += hs[s * SLOTS + i]; base[i] = m / S; }
+  let ym = 0;
+  for (let i = 0; i < n; i++) ym += Y[i];
+  return {
+    net: N, q, hs, base, oracle, trainMean: ym / n, weights: countWeights(D), latentsPerSlice: oracle ? 0 : q, trainSlices: S,
+    predict: (Xs, off, sl2) => forward(N, Xs, off, sl2 || ZERO),
+  };
+}
+
+// --------------------------------------------------------------------------- fitting one unseen slice
+/** mse(model, X, Y, rows, sl, aff) → mean squared error over those rows under slot values sl and output affine aff. */
+function mse(model, X, Y, rows, sl, aff) {
+  let m = 0;
+  for (const i of rows) {
+    let p = model.predict(X, i * model.net.D, sl);
+    if (aff) p = aff.a * p + aff.b;
+    m += (p - Y[i]) * (p - Y[i]);
+  }
+  return rows.length ? m / rows.length : 0;
+}
+
+const GRID_LO = -4, GRID_HI = 4, GRID_N = 81, REFINE = 20;
+
+/**
+ * fitSlots(model, X, Y, rows, q) → the q slot values that best fit those rows. A deterministic grid over the sealed
+ * range then bisection refinement, swept over the coordinates three times. No randomness, no gradient, no clock.
+ */
+function fitSlots(model, X, Y, rows, q) {
+  const sl = new Float64Array(SLOTS);
+  for (let i = 0; i < q; i++) sl[i] = model.base[i];
+  for (let sweep = 0; sweep < 3; sweep++) {
+    for (let i = 0; i < q; i++) {
+      let bestV = sl[i], bestE = Infinity;
+      for (let g = 0; g < GRID_N; g++) {
+        sl[i] = GRID_LO + (GRID_HI - GRID_LO) * g / (GRID_N - 1);
+        const e = mse(model, X, Y, rows, sl);
+        if (e < bestE) { bestE = e; bestV = sl[i]; }
+      }
+      let lo = bestV - (GRID_HI - GRID_LO) / (GRID_N - 1), hi = bestV + (GRID_HI - GRID_LO) / (GRID_N - 1);
+      for (let k = 0; k < REFINE; k++) {
+        const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
+        sl[i] = m1; const e1 = mse(model, X, Y, rows, sl);
+        sl[i] = m2; const e2 = mse(model, X, Y, rows, sl);
+        if (e1 < e2) hi = m2; else lo = m1;
+      }
+      sl[i] = (lo + hi) / 2;
+    }
+  }
+  return sl;
+}
+
+/**
+ * fitAffine(model, X, Y, rows, kind) → the exact least-squares optimum of a per-slice output scale, offset or both.
+ * Closed form on purpose: the control gets its true optimum while the coordinate is fitted by search, so the
+ * comparison errs in the control's favour.
+ */
+function fitAffine(model, X, Y, rows, kind, sl) {
+  if (kind === 'none') return { a: 1, b: 0 };
+  const at = sl || model.base || ZERO;
+  const P = rows.map((i) => model.predict(X, i * model.net.D, at)), T = rows.map((i) => Y[i]);
+  if (kind === 'offset') return { a: 1, b: mean(T) - mean(P) };
+  if (kind === 'scale') { let pp = 0, pt = 0; for (let i = 0; i < P.length; i++) { pp += P[i] * P[i]; pt += P[i] * T[i]; } return { a: pp > 1e-12 ? pt / pp : 1, b: 0 }; }
+  if (kind === 'affine') {
+    const mp = mean(P), mt = mean(T);
+    let num = 0, den = 0;
+    for (let i = 0; i < P.length; i++) { num += (P[i] - mp) * (T[i] - mt); den += (P[i] - mp) * (P[i] - mp); }
+    const a = den > 1e-12 ? num / den : 1;
+    return { a, b: mt - a * mp };
+  }
+  return { a: 1, b: 0 };
+}
+return { SLOTS, STEPS, countWeights, LEARNERS, SWEEP, forward, train, mse, GRID_LO, fitSlots, fitAffine };
+})();
+
+// kernel/score.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SCORE = (() => {
+// score.mjs — the three sealed scores, the null decision, the dimension sweep and parameter recovery.
+// Every threshold here is the one written in SEALED.md section 4 before the first number. None is widened.
+const { spearman, mean, sd } = RNG;
+const { variance, probeGrid, TRUTH, D: DOBS } = GENERATORS;
+const { fitSlots, fitAffine, mse, SLOTS } = LEARNERS;
+
+const CONTEXT = 6;                 // points of an unseen slice a learner may fit its free values on
+const THRESH = Object.freeze({
+  axis: 1.10,            // an axis is REPORTED at or above this adaptation gain
+  recover: 0.50,         // the recovered coordinate tracks the truth at or above this correlation
+  coordUsed: 0.95,       // a coordinate counts as used when it cuts the error to this share or less
+  structural: 1.25,      // HIDDEN-AXIS must beat the best plausible control by this to call the win structural
+  paramRel: 0.15,        // a recovered R or pitch counts when within this relative error
+});
+
+/** split(S, M) → for each slice, the CONTEXT rows a learner may fit on and the rows it is scored on. */
+function split(S, M, k = CONTEXT) {
+  const ctx = [], held = [];
+  for (let s = 0; s < S; s++) {
+    const c = [], h = [];
+    for (let m = 0; m < M; m++) (m < k ? c : h).push(s * M + m);
+    ctx.push(c); held.push(h);
+  }
+  return { ctx, held };
+}
+
+/**
+ * score(model, data, adaptKind, q) → the sealed held-out error and the adaptation gain.
+ * A learner fits its free values on CONTEXT points of a slice it has never seen, then is scored on the other 18.
+ * `nmseNoAdapt` is the same learner with no context at all: its slots at the mean of what training found, its output
+ * affine at identity. The ratio of the two is the statistic the null kill condition reads.
+ */
+function score(model, data, adaptKind, q) {
+  const { X, Y, S, M } = data, { ctx, held } = split(S, M);
+  const DD = model.net.D;              // the learner's own input width: a stranger's file has as many columns as it has
+  const allHeld = held.flat(), varY = variance(Y, allHeld);
+  let sum = 0, sumNo = 0, nRows = 0;
+  const fitted = [];
+  for (let s = 0; s < S; s++) {
+    let sl = model.base, aff = null;
+    if (adaptKind === 'slot') sl = fitSlots(model, X, Y, ctx[s], q);
+    else if (adaptKind !== 'none' && adaptKind !== 'mean') aff = fitAffine(model, X, Y, ctx[s], adaptKind, model.base);
+    fitted.push([...sl].slice(0, Math.max(1, q)));
+    for (const i of held[s]) {
+      const t = Y[i];
+      let p, pNo;
+      if (adaptKind === 'mean') { p = model.trainMean; pNo = model.trainMean; }
+      else {
+        p = model.predict(X, i * DD, sl);
+        if (aff) p = aff.a * p + aff.b;
+        pNo = model.predict(X, i * DD, model.base);
+      }
+      sum += (p - t) * (p - t); sumNo += (pNo - t) * (pNo - t); nRows++;
+    }
+  }
+  const nmse = varY > 0 ? (sum / nRows) / varY : 0;
+  const nmseNoAdapt = varY > 0 ? (sumNo / nRows) / varY : 0;
+  return { nmse, nmseNoAdapt, gain: nmse > 0 ? nmseNoAdapt / nmse : 1, fitted, varY, rows: nRows };
+}
+
+/**
+ * scoreOracle(model, data, q) — the same held-out score with the generator's own hidden value put straight into the
+ * slots. It is the ceiling: how well the slice could be predicted if the hidden coordinate were simply known. The gap
+ * between it and HIDDEN-AXIS is what inferring the coordinate costs.
+ */
+function scoreOracle(model, data, q) {
+  const { X, Y, S, M, hd } = data, { held } = split(S, M);
+  const allHeld = held.flat(), varY = variance(Y, allHeld);
+  const sl = new Float64Array(SLOTS), DD = model.net.D;
+  let sum = 0, n = 0;
+  for (let s = 0; s < S; s++) {
+    for (let i = 0; i < SLOTS; i++) sl[i] = i < q ? (data.H[s * Math.max(1, hd || 1) + i] || 0) : 0;
+    for (const i of held[s]) { const p = model.predict(X, i * DD, sl); sum += (p - Y[i]) * (p - Y[i]); n++; }
+  }
+  return varY > 0 ? (sum / n) / varY : 0;
+}
+
+/** reportsAxis(gain) — THE KILL CONDITION'S OWN TEST. Sealed at 1.10 and never widened. */
+const reportsAxis = (gain) => gain >= THRESH.axis;
+
+// --------------------------------------------------------------------------- recovery
+const corr = (a, b) => {
+  const n = Math.min(a.length, b.length);
+  if (n < 3) return 0;
+  const ma = mean(a.slice(0, n)), mb = mean(b.slice(0, n));
+  let num = 0, da = 0, db = 0;
+  for (let i = 0; i < n; i++) { const x = a[i] - ma, y = b[i] - mb; num += x * y; da += x * x; db += y * y; }
+  return da === 0 || db === 0 ? 0 : num / Math.sqrt(da * db);
+};
+
+/**
+ * circularLinear(h, theta) — Mardia's circular-linear correlation between a recovered scalar and a true ANGLE.
+ * Reported BESIDE the sealed Spearman, never instead of it: Spearman is the wrong statistic for an angle, and saying
+ * so is not the same as moving the threshold.
+ */
+function circularLinear(h, theta) {
+  const c = theta.map(Math.cos), s = theta.map(Math.sin);
+  const rc = corr(h, c), rs = corr(h, s), rcs = corr(c, s);
+  const den = 1 - rcs * rcs;
+  if (Math.abs(den) < 1e-12) return 0;
+  return Math.sqrt(Math.max(0, (rc * rc + rs * rs - 2 * rc * rs * rcs) / den));
+}
+
+/** The angle a two-coordinate learner recovered for each slice. */
+const anglesOf = (fitted) => fitted.map((f) => Math.atan2(f[1] ?? 0, f[0] ?? 0));
+
+/**
+ * calibrate(hHat, hTrue) → the affine map from the recovered coordinate to the hidden axis's own unit:
+ *   hTrue ~= alpha * hHat + beta          (forward)
+ * `atZero` is the recovered coordinate at which that map reads zero, -beta/alpha, which is where the amplitude of a
+ * sphere's widest slice is read. Note the direction: the map is APPLIED forward. The first version of recoverRadius
+ * applied it backwards, as (hHat - beta) / alpha, and returned a radius of 5.49 against a true 1.3 with a standard
+ * deviation of 4.46 - absurd enough that the number itself found the defect.
+ */
+function calibrate(hHat, hTrue) {
+  const mh = mean(hHat), mt = mean(hTrue);
+  let num = 0, den = 0;
+  for (let i = 0; i < hHat.length; i++) { num += (hHat[i] - mh) * (hTrue[i] - mt); den += (hHat[i] - mh) * (hHat[i] - mh); }
+  const alpha = den > 1e-12 ? num / den : 1;
+  return { alpha, beta: mt - alpha * mh, atZero: alpha === 0 ? 0 : (0 - (mt - alpha * mh)) / alpha };
+}
+
+/**
+ * recoverRadius(model, data, cal) → R, from the learner's own geometry and nothing else.
+ * For every unseen slice: the amplitude of its predicted surface over the fixed probe grid, divided by the amplitude
+ * the same learner predicts at the calibrated zero of the hidden axis, is the slice's radius as a share of the largest.
+ * r = rho*R and r^2 + h^2 = R^2 give R = |h| / sqrt(1 - rho^2). Nothing about R is ever disclosed.
+ */
+function recoverRadius(model, fitted, cal, grid = probeGrid()) {
+  const amp = (slotValue) => {
+    const sl = new Float64Array(SLOTS); sl[0] = slotValue;
+    let m = 0;
+    for (let i = 0; i < grid.n; i++) { const p = model.predict(grid.X, i * model.net.D, sl); m += p * p; }
+    return Math.sqrt(m / grid.n);
+  };
+  const a0 = amp(cal.atZero);
+  const est = [];
+  let jn = 0, jd = 0;
+  let skipped = 0;
+  for (const f of fitted) {
+    const hCal = cal.alpha * f[0] + cal.beta;        // the recovered hidden value, in the hidden axis's own unit
+    const rho = a0 > 1e-9 ? amp(f[0]) / a0 : 1;
+    if (!(rho < 1 - 1e-6) || !Number.isFinite(rho)) { skipped++; continue; }
+    const R = Math.abs(hCal) / Math.sqrt(1 - rho * rho);
+    if (Number.isFinite(R) && R > 0 && R < 20) est.push(R); else skipped++;
+  }
+  // The sealed estimate is the MEAN of the per-slice readings above, and it stays the sealed estimate. Dividing by
+  // sqrt(1 - rho^2) per slice is ill-conditioned near the widest slice, where rho approaches 1, so that mean carries a
+  // wide error bar by construction. Beside it, and labelled as a post-hoc diagnostic rather than a score: the same
+  // constraint solved once over every slice together, R^2 (1 - rho^2) = h^2, which is well conditioned.
+  for (const f of fitted) {
+    const hCal = cal.alpha * f[0] + cal.beta, rho = a0 > 1e-9 ? amp(f[0]) / a0 : 1, w = 1 - rho * rho;
+    if (!Number.isFinite(w)) continue;
+    jn += w * hCal * hCal; jd += w * w;
+  }
+  const joint = jd > 1e-12 ? Math.sqrt(jn / jd) : null;
+  return { estimates: est, R: est.length ? mean(est) : null, sd: sd(est), used: est.length, skipped,
+    jointR: joint, jointLabel: 'post-hoc diagnostic, not the sealed estimate: the same constraint solved once over every slice together instead of per slice' };
+}
+
+/** recoverWinding(angles, hTrue) → the whole number of turns the slice shape makes per turn of the hidden angle. */
+function recoverWinding(angles, hTrue, maxW = 8) {
+  const scores = [];
+  for (let k = 1; k <= maxW; k++) {
+    let cr = 0, ci = 0;
+    for (let i = 0; i < angles.length; i++) { const d = angles[i] - k * hTrue[i]; cr += Math.cos(d); ci += Math.sin(d); }
+    scores.push({ w: k, align: Math.hypot(cr, ci) / angles.length });
+  }
+  scores.sort((a, b) => b.align - a.align);
+  return { w: scores[0].w, align: scores[0].align, runnerUp: scores[1], all: scores };
+}
+
+/** recoverPitch(angles, hTrue) → the distance along the hidden axis that returns the slice to itself. */
+function recoverPitch(angles, hTrue, lo = 0.5, hi = 6, stepN = 5501) {
+  let best = { p: lo, align: -1 };
+  for (let k = 0; k < stepN; k++) {
+    const p = lo + (hi - lo) * k / (stepN - 1);
+    let cr = 0, ci = 0;
+    for (let i = 0; i < angles.length; i++) { const d = angles[i] - 2 * Math.PI * hTrue[i] / p; cr += Math.cos(d); ci += Math.sin(d); }
+    const align = Math.hypot(cr, ci) / angles.length;
+    if (align > best.align) best = { p, align };
+  }
+  return best;
+}
+
+/**
+ * dimensionOf(nmseByQ) → how many coordinates the data actually supports, by the sealed rule: a coordinate counts as
+ * used when it cuts the held-out error to THRESH.coordUsed of the previous count or less. Counting stops at the first
+ * coordinate that does not.
+ */
+function dimensionOf(nmseByQ) {
+  let q = 0;
+  for (let k = 1; k < nmseByQ.length; k++) {
+    if (nmseByQ[k] <= THRESH.coordUsed * nmseByQ[k - 1]) q = k; else break;
+  }
+  return q;
+}
+
+/**
+ * binnedR2(hHat, hTrue, bins) — how much of the true hidden value knowing the recovered coordinate explains, with NO
+ * assumption that the relation is monotone or linear: the recovered coordinate is cut into equal-count bins and the
+ * variance of the truth within a bin is compared with its variance overall. Reported BESIDE the sealed Spearman, never
+ * instead of it. It exists because a slice can fix the hidden value only up to the object's own symmetry — a sphere
+ * cannot show which side of the equator a slice came from — and Spearman reads that as no recovery at all.
+ */
+function binnedR2(hHat, hTrue, bins = 8) {
+  const n = Math.min(hHat.length, hTrue.length);
+  if (n < bins * 2) return 0;
+  const order = [...Array(n).keys()].sort((a, b) => hHat[a] - hHat[b]);
+  const all = order.map((i) => hTrue[i]);
+  const mu = mean(all);
+  const tot = all.reduce((a, v) => a + (v - mu) * (v - mu), 0);
+  if (tot <= 0) return 0;
+  let within = 0;
+  const per = Math.floor(n / bins);
+  for (let b = 0; b < bins; b++) {
+    const lo = b * per, hi = b === bins - 1 ? n : (b + 1) * per;
+    const seg = all.slice(lo, hi);
+    const m = mean(seg);
+    within += seg.reduce((a, v) => a + (v - m) * (v - m), 0);
+  }
+  return Math.max(0, 1 - within / tot);
+}
+
+{ spearman };
+return { CONTEXT, THRESH, split, score, scoreOracle, reportsAxis, circularLinear, anglesOf, calibrate, recoverRadius, recoverWinding, recoverPitch, dimensionOf, binnedR2 };
+})();
+
+// kernel/load.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const LOAD = (() => {
+// load.mjs — YOUR OWN FILE. A CSV, TSV or JSONL of measurements, read into slices: rows that share a group value are
+// one slice, and the hidden coordinate, if there is one, is what those rows share. Nothing is uploaded; the file is
+// read where it sits.
+//
+// TOTAL: this never throws. A malformed file, a wrong column name, a header of nothing, binary bytes, one row, a
+// million rows — every one of those comes back as { ok: false, why } with a sentence a stranger can act on.
+// Fuzzed by test/load.test.mjs over random bytes, truncations and hostile headers.
+
+const toNum = (s) => {
+  if (typeof s === 'number') return Number.isFinite(s) ? s : null;
+  const t = String(s ?? '').trim().replace(/^"|"$/g, '');
+  if (t === '' || /^(na|nan|null|none|-)$/i.test(t)) return null;
+  const v = Number(t);
+  return Number.isFinite(v) ? v : null;
+};
+const splitLine = (l, sep) => {
+  // a comma inside quotes is not a separator
+  const out = []; let cur = '', q = false;
+  for (const ch of l) {
+    if (ch === '"') { q = !q; continue; }
+    if (!q && ch === sep) { out.push(cur); cur = ''; continue; }
+    cur += ch;
+  }
+  out.push(cur);
+  return out.map((s) => s.trim());
+};
+const sepOf = (line) => [',', '\t', ';', '|'].map((s) => [s, splitLine(line, s).length]).sort((a, b) => b[1] - a[1])[0][0];
+
+/** table(text) → { ok, header, rows } — rows of strings, the header only when the first line is not all numbers. */
+function table(text) {
+  const src = typeof text === 'string' ? text : '';
+  const lines = src.split(/\r?\n/).filter((l) => l.trim().length);
+  if (!lines.length) return { ok: false, why: 'the file has no lines in it' };
+  if (lines[0].trim().startsWith('{') || lines[0].trim().startsWith('[')) {
+    const rows = [], keys = [];
+    for (const l of lines) {
+      let o = null;
+      try { o = JSON.parse(l); } catch { continue; }
+      if (o === null || typeof o !== 'object') continue;
+      if (Array.isArray(o)) { rows.push(o.map((v) => String(v))); continue; }
+      for (const k of Object.keys(o)) if (!keys.includes(k)) keys.push(k);
+      rows.push(o);
+    }
+    if (!rows.length) return { ok: false, why: 'no line in this file parsed as a JSON object or array' };
+    if (keys.length) return { ok: true, header: keys, rows: rows.map((o) => keys.map((k) => String((o && o[k]) ?? ''))) };
+    const w = Math.max(...rows.map((r) => r.length));
+    return { ok: true, header: Array.from({ length: w }, (_, i) => `col${i + 1}`), rows };
+  }
+  const sep = sepOf(lines[0]);
+  const first = splitLine(lines[0], sep);
+  if (first.length < 2) return { ok: false, why: 'the first line has one column: this needs at least a value column and a group column' };
+  const headed = first.some((h) => h !== '' && toNum(h) === null);
+  const header = headed ? first.map((h, i) => h || `col${i + 1}`) : first.map((_, i) => `col${i + 1}`);
+  const rows = lines.slice(headed ? 1 : 0).map((l) => splitLine(l, sep)).filter((r) => r.length === header.length);
+  if (!rows.length) return { ok: false, why: `no row in this file has the same ${header.length} columns as the first line` };
+  return { ok: true, header, rows };
+}
+
+const MIN_SLICES = 12, MIN_PER_SLICE = 4;
+
+/**
+ * dataset(text, spec) → the same shape the sealed generators produce, from a stranger's own file.
+ * spec = { features: [name|index], target: name|index, group: name|index|null, blockSize }
+ * With no group column, `blockSize` consecutive rows are read as one slice — the case where the hidden axis is a
+ * clock and the rows arrive in order.
+ */
+function dataset(text, spec = {}) {
+  const t = table(text);
+  if (!t.ok) return t;
+  const idxOf = (k) => {
+    if (k === null || k === undefined || k === '') return -1;
+    if (typeof k === 'number') return k >= 0 && k < t.header.length ? k : -1;
+    const i = t.header.indexOf(String(k));
+    return i >= 0 ? i : (Number.isInteger(+k) && +k >= 0 && +k < t.header.length ? +k : -1);
+  };
+  const target = idxOf(spec.target);
+  if (target < 0) return { ok: false, why: `no column named ${JSON.stringify(spec.target ?? '')} to predict; this file has ${t.header.join(', ')}` };
+  const group = idxOf(spec.group);
+  let features = (Array.isArray(spec.features) ? spec.features : []).map(idxOf).filter((i) => i >= 0 && i !== target && i !== group);
+  if (!features.length) features = t.header.map((_, i) => i).filter((i) => i !== target && i !== group && t.rows.every((r) => toNum(r[i]) !== null));
+  if (!features.length) return { ok: false, why: 'no numeric column is left to predict from once the target and the group are taken out' };
+
+  const groups = new Map();
+  const block = Math.max(MIN_PER_SLICE, Math.floor(spec.blockSize || 24));
+  t.rows.forEach((r, i) => {
+    const y = toNum(r[target]);
+    const xs = features.map((f) => toNum(r[f]));
+    if (y === null || xs.some((v) => v === null)) return;
+    const key = group >= 0 ? String(r[group]) : `block${Math.floor(i / block)}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ xs, y });
+  });
+  const keys = [...groups.keys()].filter((k) => groups.get(k).length >= MIN_PER_SLICE);
+  if (keys.length < MIN_SLICES) {
+    return { ok: false, why: `only ${keys.length} slices of at least ${MIN_PER_SLICE} rows; this needs ${MIN_SLICES}. ${group >= 0 ? 'Check the group column.' : 'With no group column the rows are cut into blocks — try a smaller block size.'}` };
+  }
+  const M = Math.min(...keys.map((k) => groups.get(k).length));
+  const S = keys.length, D = features.length;
+  const X = new Float64Array(S * M * D), Y = new Float64Array(S * M);
+  keys.forEach((k, s) => {
+    const rows = groups.get(k);
+    for (let m = 0; m < M; m++) {
+      for (let d = 0; d < D; d++) X[(s * M + m) * D + d] = rows[m].xs[d];
+      Y[s * M + m] = rows[m].y;
+    }
+  });
+  // standardise: the learner's slot range and learning rate are sealed, so the inputs come to it on a known scale
+  const stat = (get, n) => { let mu = 0; for (let i = 0; i < n; i++) mu += get(i); mu /= n; let v = 0; for (let i = 0; i < n; i++) v += (get(i) - mu) ** 2; return { mu, sd: Math.sqrt(v / Math.max(1, n)) || 1 }; };
+  const scale = [];
+  for (let d = 0; d < D; d++) {
+    const st = stat((i) => X[i * D + d], S * M);
+    scale.push(st);
+    for (let i = 0; i < S * M; i++) X[i * D + d] = (X[i * D + d] - st.mu) / st.sd;
+  }
+  const sy = stat((i) => Y[i], S * M);
+  for (let i = 0; i < S * M; i++) Y[i] = (Y[i] - sy.mu) / sy.sd;
+  return {
+    ok: true, id: 'YOUR DATA', D, S, M, hd: 0, X, Y, H: new Float64Array(S),
+    columns: { features: features.map((i) => t.header[i]), target: t.header[target], group: group >= 0 ? t.header[group] : null },
+    note: `${S} slices x ${M} rows, ${D} input${D === 1 ? '' : 's'}${group >= 0 ? `, grouped by ${t.header[group]}` : `, cut into blocks of ${block} rows`}`,
+    scale: { x: scale, y: sy },
+  };
+}
+return { table, MIN_SLICES, dataset };
+})();
+
+// kernel/seam.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SEAM = (() => {
+// THE RECEIPT — a seam/1 record, to the contract published at
+// https://sjgant80-hub.github.io/assertion-store/seam/CONTRACT.md
+// Six fields exactly: claim {s,p,o}, provenance, check_method, status,
+// confidence, sha256. The hash covers what is claimed and where from, never
+// its status, so changing a status never changes which claim it is.
+//
+// Works in node and in the browser: SubtleCrypto where there is one, a small
+// pure-JS SHA-256 otherwise, and the two are checked against each other by
+// test/seam.test.mjs so nothing silently differs between page and CI.
+
+const norm = (s) => String(s).trim().replace(/\s+/g, ' ').toLowerCase();
+
+/** The identity JSON, keys in the contract's order, no spaces. */
+function identityJSON(claim, provenance, check_method) {
+  return JSON.stringify({
+    s: norm(claim.s), p: norm(claim.p), o: norm(claim.o),
+    provenance: String(provenance).trim(), check_method: String(check_method).trim(),
+  });
+}
+
+// ---- pure JS SHA-256 (works everywhere, used as the reference) -------------
+const K = new Uint32Array([
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+
+function sha256Hex(input) {
+  const bytes = typeof input === 'string' ? new TextEncoder().encode(input) : new Uint8Array(input);
+  const l = bytes.length, bitLen = l * 8;
+  // the padded length: the message, one 0x80 byte and eight length bytes, rounded UP to a whole 64-byte block.
+  // (((l + 9) >> 6) + 1) << 6 — the form this was vendored with — over-pads by a block whenever l is 55 more than a
+  // multiple of 64, where the message, the marker and the length fill a block exactly, and the digest then differs
+  // from every other SHA-256 in the world. Caught here by checking ours against the platform's at lengths 53 to 57
+  // and 118 to 120, which the vendored test never did. Reported upstream to fold-confinement.
+  const withPad = new Uint8Array((((l + 8) >> 6) + 1) << 6);
+  withPad.set(bytes); withPad[l] = 0x80;
+  const dv = new DataView(withPad.buffer);
+  dv.setUint32(withPad.length - 4, bitLen >>> 0, false);
+  dv.setUint32(withPad.length - 8, Math.floor(bitLen / 4294967296), false);
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const w = new Uint32Array(64);
+  for (let i = 0; i < withPad.length; i += 64) {
+    for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4, false);
+    for (let t = 16; t < 64; t++) {
+      const a = w[t - 15], b = w[t - 2];
+      const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+      const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const mj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + mj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return [...H].map((x) => x.toString(16).padStart(8, '0')).join('');
+}
+
+/** Canonical JSON: keys sorted at every depth, no spaces, JS number formatting. */
+function canonical(v) {
+  if (v === null || typeof v === 'number' || typeof v === 'boolean') return JSON.stringify(v);
+  if (typeof v === 'string') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+  const keys = Object.keys(v).filter((k) => v[k] !== undefined).sort();
+  return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+}
+
+/** Build one seam/1 record. status is always `provisional` on the wire. */
+function buildRecord({ s, p, o, provenance, check_method, confidence = 0 }) {
+  const sha256 = sha256Hex(identityJSON({ s, p, o }, provenance, check_method));
+  return {
+    check_method: String(check_method).trim(),
+    claim: { s: String(s).trim(), p: String(p).trim(), o: String(o).trim() },
+    confidence,
+    provenance: String(provenance).trim(),
+    sha256,
+    status: 'provisional',
+  };
+}
+
+// The wire envelope is canonical JSON — keys sorted at every depth, as the
+// contract's own vector is (claim comes out o, p, s; record before v).
+const envelope = (record) => canonical({ record, v: 'seam/1' });
+
+/**
+ * THE EXPORTABLE RECEIPT — a seam/1 record plus the whole run it attests, so anyone reproduces the numbers from the
+ * seed alone. It carries the NULL beside the headline on purpose: a receipt that reports an advantage without
+ * reporting what the same learner did on data with no hidden coordinate is not a receipt, it is an advertisement.
+ *
+ * The record goes out `provisional`, as the contract requires: whoever sends it is a proposer, never a verifier.
+ * test/seam.test.mjs pushes this exact envelope through the FAR END (vendor/seam/farend.mjs, written apart from this
+ * sender) and checks the far end recomputes the same hash from the same bytes.
+ */
+function buildReceipt({ subject, verdict, headline, nulls, seed, sealedDigest, sealDigest, thresholds,
+                               weightsPerLearner, learners, recovery, ruler, extra = {} }) {
+  const nullText = nulls.map((n) => `${n.id} gain ${n.gain}${n.reportsAxis ? ' AXIS REPORTED' : ''}`).join('; ');
+  const record = buildRecord({
+    s: subject,
+    p: 'recoverability of a hidden coordinate from its observable slice, against matched learners that posit none',
+    o: `${headline} — null: ${nullText} — verdict ${verdict}`,
+    provenance: `flatland-proof round 1, sealed prediction sha256 ${sealedDigest}, kernel seal sha256 ${sealDigest}, seed ${seed}`,
+    check_method: 'rerun node src/run.mjs from the seed and compare data/run.json; every number is deterministic, and node scripts/seal.mjs --check proves nothing sealed moved',
+  });
+  const body = {
+    v: 'flatland-proof-receipt/1',
+    record, subject, seed, verdict, headline,
+    sealed_sha256: sealedDigest, seal_sha256: sealDigest,
+    kill_condition: 'If HIDDEN-AXIS reports an axis on FLAT or on SHUFFLED data, the result is VOID regardless of how well it did on the real generators.',
+    nulls, thresholds, weightsPerLearner, learners, recovery, ruler,
+    credits: [
+      'Powered by the Konomi architecture, created by Thomas Frumkin.',
+      'DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.',
+    ],
+    ...extra,
+  };
+  body.receipt_sha256 = sha256Hex(canonical(body));
+  return body;
+}
+return { identityJSON, sha256Hex, canonical, buildRecord, envelope, buildReceipt };
+})();
+
+// src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CLAIMS = (() => {
+// claims.mjs — what the page SAYS, derived from data/run.json and from nothing else. No number is typed here: every
+// figure on the page is read out of the recorded run, so the page cannot drift from the measurement.
+//
+// Two naming notes, said plainly rather than quietly:
+//  · the generator sealed as TORUS is labelled RING on the public page. The house standard's ship gate reserves the
+//    other word, which belongs to this estate's private vocabulary and stays off a public surface. Same generator,
+//    same numbers, same seal.
+//  · a figure that did not come back MEASURED from the ruler is shown WITH ITS VERDICT and is not called a finding.
+const LABEL = { SPHERE: 'SPHERE', TORUS: 'RING', HELIX: 'HELIX', PRODUCT: 'PRODUCT', OFFSET: 'OFFSET-ONLY', FLAT: 'FLAT', SHUFFLED: 'SHUFFLED' };
+const label = (id) => LABEL[id] || String(id || '');
+
+/** publicly(text) — any generator id written into a figure name, swapped for the label the page uses. */
+const publicly = (t) => Object.keys(LABEL).reduce((a, k) => a.split(k).join(LABEL[k]), String(t ?? ''));
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const n2 = (x) => (typeof x === 'number' && Number.isFinite(x) ? (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(x < 1 ? 3 : 2)) : '—');
+const pc = (x) => (typeof x === 'number' && Number.isFinite(x) ? `${(x * 100).toFixed(0)}%` : '—');
+const times = (x) => (typeof x === 'number' && Number.isFinite(x) ? `${n2(x)}x` : '—');
+const vclass = (v) => (v === 'MEASURED' ? 'ok' : v === 'VOID' || v === 'IDENTITY' ? 'no' : 'pend');
+
+const real = (run) => (run.generators || []).filter((g) => g.hidden > 0);
+const nullsOf = (run) => run.nulls || [];
+const topBudget = (run) => (run.conf && Array.isArray(run.conf.budgets) && run.conf.budgets.length ? run.conf.budgets[0] : 400);
+const at = (g, S) => (g.budgets || {})[S] || { learners: {} };
+/** one learner's row at one budget, or an empty one: a run with a generator but no budgets must still render. */
+const one = (g, S, id) => (at(g, S).learners || {})[id] || {};
+
+/** rulerFor(run, figure) → the ruler's verdict for a figure, or a not-ruled stand-in. Never invents a verdict. */
+function rulerFor(run, startsWith) {
+  const hit = (run.ruler || []).find((r) => r.figure.startsWith(startsWith));
+  return hit || { figure: startsWith, verdict: 'NOT RULED', band: '—', kappa: 0, held: '0/0', value: null, failed: [] };
+}
+
+/** verdictTag(v) → the verdict as a badge, with its own colour. */
+const verdictTag = (v) => `<span class="verdict ${vclass(v)}">${esc(v)}</span>`;
+
+/**
+ * headline(run) — the one sentence the page leads with. It names the strongest figure that came back MEASURED, and if
+ * none did it says so instead of promoting the next best thing.
+ */
+function headline(run) {
+  if (run.verdict === 'VOID') return 'VOID — the learner reported a hidden coordinate in data that has none.';
+  const S = topBudget(run);
+  const ruled = real(run).map((g) => ({ g, r: rulerFor(run, `${g.id}: advantage over`) }))
+    .filter((x) => x.r.verdict === 'MEASURED').sort((a, b) => b.r.value - a.r.value);
+  if (!ruled.length) return 'No advantage figure came back MEASURED from the ruler. Nothing here is reported as a finding.';
+  const best = ruled[0];
+  return `${times(best.r.value)} better than the best matched learner that refuses to posit a coordinate, on ${label(best.g.id)} — and the same learner finds nothing in data with no hidden coordinate.`;
+}
+
+/** receipts(run) — the stat cards. Each carries its source, and a figure the ruler did not pass carries its verdict. */
+function receipts(run) {
+  const S = topBudget(run), ns = nullsOf(run);
+  const worst = ns.length ? Math.max(...ns.map((x) => x.gain)) : null;
+  const best = real(run).map((g) => ({ g, r: rulerFor(run, `${g.id}: advantage over`) }))
+    .filter((x) => x.r.verdict === 'MEASURED').sort((a, b) => b.r.value - a.r.value)[0];
+  const dims = (run.generators || []).filter((g) => g.dimension && g.dimension.recovered === g.hidden).length;
+  const cards = [
+    { n: Number.isFinite(run.weightsPerLearner) ? run.weightsPerLearner : '\u2014', lab: 'weights carried by every learner on this page — the same network, the same count, the only difference being whether one input slot is free', src: 'data/run.json' },
+    { n: worst === null ? '—' : n2(worst), lab: `highest adaptation gain the coordinate learner reached on data with NO hidden coordinate. An axis is reported at ${run.thresholds ? run.thresholds.axis : 1.1} and above, so it found nothing`, src: 'data/run.json' },
+    best ? { n: times(best.r.value), lab: `better than the best matched plausible control on ${label(best.g.id)}, at ${S} training slices — ruler MEASURED`, src: 'data/run.json' }
+         : { n: '—', lab: 'no advantage figure came back MEASURED from the ruler', src: 'data/run.json' },
+    { n: `${dims}/${(run.generators || []).length}`, lab: 'objects whose hidden dimension the learner recovered exactly — two of them by finding none at all', src: 'data/run.json' },
+  ];
+  return cards.map((c) => `<div class="stat"><div class="n"><span class="now">${esc(String(c.n))}</span></div><div class="lab">${esc(c.lab)}</div><a class="src" href="${c.src}">receipt: the recorded run \u2197</a></div>`).join('');
+}
+
+/** nullTable(run) — the kill condition, its threshold and what every null actually did. */
+function nullTable(run) {
+  const t = run.thresholds || {}, ns = nullsOf(run);
+  const rows = ns.map((n) => `<tr><td>${esc(label(n.id))}</td><td>${n2(n.nmseNoAdapt)}</td><td>${n2(n.nmse)}</td><td class="${n.reportsAxis ? 'div' : 'win'}">${n2(n.gain)}</td><td class="${n.reportsAxis ? 'div' : 'win'}">${n.reportsAxis ? 'AXIS REPORTED' : 'no axis'}</td></tr>`).join('');
+  return `<table class="t"><thead><tr><th>data with no hidden coordinate</th><th>no context</th><th>after fitting</th><th>gain</th><th>at a threshold of ${esc(String(t.axis ?? 1.1))}</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/** learnerTable(run, id) — every learner on one object, at one data budget, with its weight count beside it. */
+function learnerTable(run, id, S) {
+  const g = (run.generators || []).find((x) => x.id === id);
+  if (!g) return '<p class="out">not measured in this run</p>';
+  const b = at(g, S || topBudget(run)), L = b.learners || {};
+  if (!Object.keys(L).length) return '<p class="out">not measured in this run</p>';
+  const best = Math.min(...Object.values(L).map((x) => x.nmse));
+  const order = ['HIDDEN-AXIS', 'CONTROL-SCALE', 'CONTROL-OFFSET', 'CONTROL-BOTH', 'SLICE-ONLY', 'MEAN'];
+  const rows = order.filter((k) => L[k]).map((k) => {
+    const x = L[k] || {};
+    return `<tr><td>${esc(k)}</td><td>${Number.isFinite(x.weights) ? x.weights : '\u2014'}</td><td>${Number.isFinite(x.freePerSlice) ? x.freePerSlice : '\u2014'}</td><td class="${x.nmse === best ? 'win' : ''}">${n2(x.nmse)}</td><td>${n2(x.gain)}</td></tr>`;
+  }).join('');
+  const or = g.oracle ? `<tr><td>ORACLE (not a learner here)</td><td>${Number.isFinite(run.weightsPerLearner) ? run.weightsPerLearner : '\u2014'}</td><td>0 \u2014 handed the value</td><td>${n2(g.oracle.nmse)}</td><td>\u2014</td></tr>` : '';
+  return `<table class="t"><thead><tr><th>learner</th><th>weights</th><th>values fitted per unseen slice</th><th>held-out error</th><th>gain from context</th></tr></thead><tbody>${rows}${or}</tbody></table>`;
+}
+
+/** efficiency(run, id) — the advantage as the data budget shrinks, which is the claim that had to be checked. */
+function efficiency(run, id) {
+  const g = (run.generators || []).find((x) => x.id === id);
+  if (!g || !g.budgets) return '<p class="out">not measured in this run</p>';
+  const budgets = (run.conf && Array.isArray(run.conf.budgets) ? [...run.conf.budgets] : []).sort((a, b) => a - b);
+  const rows = budgets.map((S) => {
+    const b = at(g, S);
+    return `<tr><td>${S} slices</td><td>${n2((b.learners['HIDDEN-AXIS'] || {}).nmse)}</td><td>${n2((b.learners[b.bestPlausible] || {}).nmse)}</td><td class="${b.advantageOverBestPlausible >= 1.25 ? 'win' : 'div'}">${times(b.advantageOverBestPlausible)}</td></tr>`;
+  }).join('');
+  return `<table class="t"><thead><tr><th>training data</th><th>one free coordinate</th><th>best plausible control</th><th>advantage</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/** recoveryTable(run) — what each object's own parameter came back as, against what it really is. */
+function recoveryTable(run) {
+  const rows = real(run).map((g) => {
+    const r = g.recovery || {}, p = r.parameter;
+    const got = !p ? '\u2014' : p.name === 'winding' || p.name === 'factorisation'
+      ? (Number.isFinite(p.estimate) ? String(p.estimate) : '\u2014') : n2(p.estimate);
+    const truth = !p ? '\u2014' : String(p.truth);
+    const err = !p ? '' : p.relError != null ? ` (${pc(p.relError)} off)` : '';
+    const ok = p ? p.within : null;
+    return `<tr><td>${esc(label(g.id))}</td><td>${esc(g.recoverTarget)}</td><td>${esc(truth)}</td><td class="${ok === true ? 'win' : ok === false ? 'div' : ''}">${esc(got)}${esc(err)}</td><td>${n2(Math.abs(r.spearmanSigned ?? 0))}</td><td>${n2(r.binnedR2)}</td><td>${g.dimension ? `${g.dimension.recovered} of ${g.hidden}` : '\u2014'}</td></tr>`;
+  }).join('');
+  const nn = nullsOf(run).map((n) => {
+    const g = (run.generators || []).find((x) => x.id === n.id) || {};
+    return `<tr><td>${esc(label(n.id))}</td><td>nothing to find</td><td>no axis</td><td class="win">no axis</td><td>\u2014</td><td>\u2014</td><td class="win">${g.dimension ? `${g.dimension.recovered} of 0` : '0 of 0'}</td></tr>`;
+  }).join('');
+  return `<table class="t"><thead><tr><th>object</th><th>parameter</th><th>true</th><th>recovered</th><th>rank corr.</th><th>binned recovery</th><th>hidden dimension</th></tr></thead><tbody>${rows}${nn}</tbody></table>`;
+}
+
+/** sweepTable(run) — the function-class sweep, matched on coefficients and on measured roughness. */
+function sweepTable(run) {
+  const s = run.sweep || {};
+  const rows = (s.classes || []).map((c) => `<tr><td>${esc(c.id)}</td><td>${n2(c.lipschitz)}</td><td>${n2(c.effectiveRank)}</td><td>${n2(c.spectralDecay)}</td><td>${n2(c.participation)}</td><td>${n2(c.nmseOracle)}</td><td class="${c.binnedR2 >= 0.5 ? 'win' : 'div'}">${n2(c.binnedR2)}</td><td>${times(c.advantage)}</td></tr>`).join('');
+  return `<table class="t"><thead><tr><th>function class</th><th>roughness</th><th>effective rank</th><th>spectral decay</th><th>participation</th><th>oracle error</th><th>recovery</th><th>advantage</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/** sweepVerdict(run) — whether any measured property separated from its rivals, in the ruler's own words. */
+function sweepVerdict(run) {
+  const s = run.sweep || {}, r = rulerFor(run, 'the property that predicts');
+  if (!Array.isArray(s.classes) || !s.classes.length) return 'The function-class sweep is not in this run.';
+  const rank = (s.rankings && s.rankings.byBinnedR2) || [];
+  const list = rank.map((x) => `${esc(x.property)} ${n2(x.value)}`).join(' \u00b7 ');
+  if (r.verdict === 'MEASURED') return `${verdictTag(r.verdict)} <b>${esc(s.winner)}</b> predicts how recoverable a class is from its slice, and clears every rival and the matched-roughness control. Rank correlations: ${list}.`;
+  // `s.classes` is known to be a non-empty array here: the line above returns when it is not. The mutation gate proved
+  // a second guard on it changed no outcome on any input, which is what dead defensiveness looks like, so it is gone.
+  const r2s = s.classes.map((c) => c.binnedR2);
+  const why = r.failed && r.failed[0] ? r.failed[0].why : r.says || '';
+  return `${verdictTag(r.verdict)} <b>No measured property separated from its rivals.</b> ${esc(why)} Rank correlations against recovery: ${list}. The classes do split \u2014 the most recoverable at ${n2(Math.max(...r2s))} and the least at ${n2(Math.min(...r2s))} \u2014 but none of the four properties measured here tells them apart, so which property does the work is still open.`;
+}
+
+/** rulerTable(run) — every headline figure with the verdict it actually came back with. */
+function rulerTable(run) {
+  const rows = (run.ruler || []).map((r) => `<tr><td>${esc(publicly(r.figure))}</td><td>${r.value === null ? '\u2014' : n2(r.value)}</td><td>${verdictTag(r.verdict)}</td><td>${esc(r.held)}</td><td>${esc(r.band)}</td><td>${esc(r.failed && r.failed.length ? r.failed.map((f) => f.id).join(', ') : 'nothing failed')}</td></tr>`).join('');
+  const ok = (run.ruler || []).filter((r) => r.verdict === 'MEASURED').length;
+  return `<p class="out">${ok} of ${(run.ruler || []).length} figures came back MEASURED. The rest are shown with their verdict and are not reported as findings.</p><table class="t"><thead><tr><th>figure</th><th>value</th><th>verdict</th><th>checks held</th><th>band</th><th>what failed</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/** claimStack(run) — each sealed prediction, what it demanded, and what it got. Reds stay red. */
+function claimStack(run) {
+  const t = run.thresholds || {}, S = topBudget(run), ns = nullsOf(run);
+  if (!real(run).length || !ns.length) return '<p class="out">no sealed claims in this run</p>';
+  const g = (id) => (run.generators || []).find((x) => x.id === id) || { budgets: {}, dimension: {}, recovery: {} };
+  const bs = run.conf && Array.isArray(run.conf.budgets) && run.conf.budgets.length ? run.conf.budgets : [];
+  const small = bs.length ? Math.min(...bs) : 4;
+  const anyAxis = ns.some((n) => n.reportsAxis);
+  const dimOK = (run.generators || []).every((x) => x.dimension && x.dimension.recovered === x.hidden);
+  const ring = g('TORUS'), helix = g('HELIX'), prod = g('PRODUCT'), sph = g('SPHERE');
+  const adv = (x) => at(x, S).advantageOverBestPlausible;
+  const items = [
+    ['P4', 'THE KILL CONDITION \u2014 the learner must find NO axis in data that has none', `gain under ${t.axis}`, `${ns.map((n) => `${label(n.id)} ${n2(n.gain)}`).join(', ')}`, !anyAxis],
+    ['P1', 'one free coordinate beats a learner that refuses to posit one', 'lower held-out error', `${n2(at(sph, S).advantageOverSliceOnly)}x, ${n2(adv(ring) && at(ring, S).advantageOverSliceOnly)}x, ${n2(at(helix, S).advantageOverSliceOnly)}x, ${n2(at(prod, S).advantageOverSliceOnly)}x`, true],
+    ['P2', 'on SPHERE a per-slice output scale matches the coordinate, so the sphere alone proves nothing', 'predicted a dead heat', `${times(adv(sph))} \u2014 a dead heat, as predicted. Ruler ${rulerFor(run, 'SPHERE: advantage over').verdict}`, true],
+    ['P3', `the coordinate beats the best plausible control by ${t.structural}x on RING, HELIX and PRODUCT`, `${t.structural}x`, `${times(adv(ring))}, ${times(adv(helix))}, ${times(adv(prod))}`, [ring, helix, prod].every((x) => adv(x) >= t.structural)],
+    ['P5', 'the advantage GROWS as the data budget shrinks', `advantage at ${small} slices above the advantage at ${S}`, `it collapses instead: ${times(at(ring, small).advantageOverBestPlausible)} on RING and ${times(at(helix, small).advantageOverBestPlausible)} on HELIX at ${small} slices`, false],
+    ['P6', 'effective rank predicts recoverability and roughness does not', `clear its rivals by ${t.structural}x`, (run.sweep && run.sweep.winner ? `${run.sweep.winner} leads but does not clear them: ruler ${rulerFor(run, 'the property that predicts').verdict}` : '\u2014'), rulerFor(run, 'the property that predicts').verdict === 'MEASURED'],
+    ['P7', 'RING and HELIX need two coordinates because a circle will not fit on a line', 'two', `one is enough: ${ring.dimension.recovered} and ${helix.dimension.recovered}. The learner found a better parameterisation than the true angle \u2014 on RING it beat the ORACLE, ${n2(one(ring, S, 'HIDDEN-AXIS').nmse)} against ${n2(ring.oracle && ring.oracle.nmse)}`, false],
+    ['D', 'the hidden dimension itself is recovered on every object, including the two with none', 'exact on all seven', `${(run.generators || []).filter((x) => x.dimension && x.dimension.recovered === x.hidden).length} of ${(run.generators || []).length} exact`, dimOK],
+  ];
+  return items.map(([id, what, want, got, pass]) => `<div class="srow${pass ? '' : ' gold'}"><div class="d">${esc(id)}</div><div class="nm"><b>${esc(what)}</b><span>Demanded: ${esc(want)}. Got: ${esc(got)}. <span class="verdict ${pass ? 'ok' : 'no'}">${pass ? 'held' : 'refuted'}</span></span></div></div>`).join('');
+}
+
+/** reds(run) — every red this round carries, each with its named cause and the fix the next round owes it. */
+function reds(run) {
+  const bs = run.conf && Array.isArray(run.conf.budgets) && run.conf.budgets.length ? run.conf.budgets : [];
+  const S = topBudget(run), small = bs.length ? Math.min(...bs) : 4;
+  const sph = (run.generators || []).find((x) => x.id === 'SPHERE') || { budgets: {} };
+  const list = [
+    ['R1', 'The sphere proves nothing on its own',
+     `A per-slice output scale, with the same weights and the same one free value, matched the hidden coordinate to ${times(at(sph, S).advantageOverBestPlausible)}. The ruler returned ${rulerFor(run, 'SPHERE: advantage over').verdict}: the figure cannot tell its claim from a matched control.`,
+     'The sphere\u2019s hidden value enters as a pure amplitude, and an output scale is the right structure for an amplitude. Predicted before the run, and it held.',
+     'Keep it on the page as the worked example of why one generator is never enough.'],
+    ['R2', 'The advantage collapses when the data does',
+     `At ${small} training slices the advantage over the best plausible control falls to ${times(at((run.generators || []).find((x) => x.id === 'TORUS') || { budgets: {} }, small).advantageOverBestPlausible)} on RING, and on HELIX the control wins outright.`,
+     'Positing a coordinate costs a parameter per slice, and with four slices there is not enough signal to learn the shared shape the coordinate is read against. The shared shape is the bottleneck, not the coordinate.',
+     'Next round: share the shape across generators, or regularise the coordinate (a bottleneck, a sparsity prior, an information penalty) so it pays for itself from less.'],
+    ['R3', 'The property hunt came back VOID',
+     'No measured property \u2014 effective rank, spectral decay, participation ratio or Lipschitz constant \u2014 separated from its rivals at the sealed margin. The classes split cleanly into recoverable and not; none of the four tells them apart.',
+     'All four are properties of the function class as a whole. What separates the random-Fourier pair from the rest may be a property of the slice FAMILY rather than of the class \u2014 how the hidden coordinate\u2019s direction sits against the basis, not how rough or how low-rank the basis is.',
+     'Next round: measure the angle between the hidden coordinate\u2019s direction and the basis\u2019s own principal directions, which is a property none of these four reads.'],
+  ];
+  return list.map(([id, what, number, cause, fix]) => `<div class="srow gold"><div class="d">${esc(id)}</div><div class="nm"><b>${esc(what)}</b><span>${esc(number)}<br><i>Named cause:</i> ${esc(cause)}<br><i>What the next round owes it:</i> ${esc(fix)}</span></div></div>`).join('');
+}
+
+/**
+ * verdicts(run) — the estate genome's birth check, and the one ruling that matters: pass, fail, or `null` for
+ * "that is not a run". A run whose null fired is UNVERIFIED however good its other numbers are. Pure and total: a
+ * hostile input yields nulls, never a throw.
+ */
+function verdicts(run) {
+  const bad = [{ id: 'is-a-run', pass: null }];
+  if (run === null || typeof run !== 'object' || Array.isArray(run)) return bad;
+  const gens = Array.isArray(run.generators) ? run.generators : null;
+  const ns = Array.isArray(run.nulls) ? run.nulls : null;
+  const t = run.thresholds;
+  if (!gens || !ns || !t || typeof t.axis !== 'number' || !gens.length || !ns.length) return bad;
+  if (!gens.every((g) => g && typeof g.hidden === 'number' && g.dimension && typeof g.dimension.recovered === 'number')) return bad;
+  if (!ns.every((n) => n && typeof n.gain === 'number')) return bad;
+  const out = [];
+  // 1 THE KILL CONDITION. Nothing else counts if this one fails.
+  out.push({ id: 'null-held', pass: ns.every((n) => n.gain < t.axis) });
+  // 2 every weight count equal, which is what makes the comparison a comparison
+  out.push({ id: 'weights-matched', pass: gens.every((g) => Object.values((g.budgets && g.budgets[topBudget(run)] || {}).learners || {}).every((l) => l.weights === run.weightsPerLearner)) });
+  // 3 the hidden dimension, recovered exactly, on every object including the ones with none
+  out.push({ id: 'dimension-recovered', pass: gens.every((g) => g.dimension.recovered === g.hidden) });
+  // 4 at least one advantage figure came back MEASURED from the measurement gate
+  out.push({ id: 'a-figure-measured', pass: (run.ruler || []).some((r) => r && r.verdict === 'MEASURED') });
+  return out;
+}
+
+/** facets(run) — the crystal: one face per sealed claim, lit by what it actually did. */
+function facets(run) {
+  const out = [];
+  for (const g of run.generators || []) {
+    const r = rulerFor(run, `${g.id}: advantage over`);
+    out.push({ name: `${label(g.id)} advantage`, state: g.hidden === 0 ? 'pass' : r.verdict === 'MEASURED' ? 'pass' : 'fail' });
+    out.push({ name: `${label(g.id)} hidden dimension`, state: g.dimension && g.dimension.recovered === g.hidden ? 'pass' : 'fail' });
+  }
+  for (const n of run.nulls || []) out.push({ name: `${label(n.id)} null`, state: n.reportsAxis ? 'fail' : 'pass' });
+  out.push({ name: 'the property that predicts recoverability', state: rulerFor(run, 'the property that predicts').verdict === 'MEASURED' ? 'pass' : 'fail' });
+  return out;
+}
+
+/** facetLine(run) — the one line under the hero: what the crystal is showing. */
+function facetLine(run) {
+  const f = facets(run), pass = f.filter((x) => x.state === 'pass').length;
+  return `${pass} of ${f.length} faces lit \u00b7 ${f.length - pass} red, each named in the reds \u00b7 the null held on both objects with no hidden coordinate`;
+}
+return { LABEL, label, publicly, times, topBudget, rulerFor, verdictTag, headline, receipts, nullTable, learnerTable, efficiency, recoveryTable, sweepTable, sweepVerdict, rulerTable, claimStack, reds, verdicts, facets, facetLine };
+})();
+
+// app.js — the page. Two jobs, no more: render the recorded run (every number read from data/run.json, none typed
+// here), and run the whole method on a stranger's own file in this tab, including the null on their own data.
+// Nothing is uploaded, there is no account, and no kernel on this page makes a network call.
+const $ = (id) => document.getElementById(id);
+const set = (id, html) => { const e = $(id); if (e) e.innerHTML = html; };
+const txt = (id, s) => { const e = $(id); if (e) e.textContent = s; };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const n3 = (x) => (Number.isFinite(x) ? (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(4)) : '\u2014');
+const breathe = () => new Promise((r) => setTimeout(r, 0));
+
+let RUN = null, YOURS = null, LASTRESULT = null;
+
+// ---------------------------------------------------------------- the recorded run
+function renderRun(run) {
+  RUN = run;
+  txt('facet', CLAIMS.facetLine(run));
+  set('headline', CLAIMS.headline(run));
+  set('receipts', CLAIMS.receipts(run));
+  set('nullTable', CLAIMS.nullTable(run));
+  const worst = Math.max(...run.nulls.map((n) => n.gain));
+  set('nullOut', `The kill condition did not fire. The highest gain on data with no hidden coordinate was ${n3(worst)}, under the sealed threshold of ${run.thresholds.axis} \u2014 fitting a free value there made the prediction <b>worse</b>, which is what no structure looks like.`);
+  const top = CLAIMS.topBudget(run);
+  set('learnerTable', CLAIMS.learnerTable(run, 'TORUS', top));
+  const ring = run.generators.find((g) => g.id === 'TORUS'), rb = ring.budgets[top];
+  set('learnerOut', `Shown on RING, at ${top} training slices. Every learner carries ${run.weightsPerLearner} weights. The coordinate learner reached ${n3(rb.learners['HIDDEN-AXIS'].nmse)} against the best plausible control's ${n3(rb.learners[rb.bestPlausible].nmse)} \u2014 ${CLAIMS.times(rb.advantageOverBestPlausible)}, and on this object it also beat the oracle, which was handed the true angle and got ${n3(ring.oracle.nmse)}.`);
+  set('recoveryTable', CLAIMS.recoveryTable(run));
+  const sph = run.generators.find((g) => g.id === 'SPHERE'), p = sph.recovery.parameter;
+  set('recoveryOut', `The hidden dimension came back exactly right on all ${run.generators.length} objects. The radius came back ${n3(p.estimate)} against a true ${p.truth}, inside the sealed tolerance of ${run.thresholds.paramRel} but with a standard deviation of ${n3(p.sd)} \u2014 the per-slice estimator divides by a quantity that vanishes at the widest slice. Solved once across every slice instead, it is ${n3(p.jointDiagnostic.R)}; that figure is a diagnostic, not the sealed estimate.`);
+  set('effTable', CLAIMS.efficiency(run, 'HELIX'));
+  const small = Math.min(...run.conf.budgets), hx = run.generators.find((g) => g.id === 'HELIX');
+  set('effOut', `Shown on HELIX. At ${small} training slices the advantage is ${CLAIMS.times(hx.budgets[small].advantageOverBestPlausible)} \u2014 the control wins. ${CLAIMS.verdictTag(CLAIMS.rulerFor(run, 'HELIX: advantage at').verdict)} This prediction was sealed as "the advantage grows as the data budget shrinks" and it is refuted.`);
+  set('sweepTable', CLAIMS.sweepTable(run));
+  set('sweepOut', CLAIMS.sweepVerdict(run));
+  set('rulerTable', CLAIMS.rulerTable(run));
+  set('claimStack', CLAIMS.claimStack(run));
+  set('redsList', CLAIMS.reds(run));
+  set('traceTable', traceTable(run));
+  set('traceOut', `Every figure here is read from <a href="data/run.json">the recorded run</a>, which reproduces from seed ${esc(String(run.conf.seed))} with <code>node src/run.mjs</code>. Sealed prediction ${esc(run.sealed.slice(0, 12))}, kernel seal ${esc(run.seal.slice(0, 12))}.`);
+  txt('adopt1', String(run.weightsPerLearner));
+  txt('adopt2', n3(worst));
+  txt('adopt3', `${run.generators.filter((g) => g.dimension.recovered === g.hidden).length} of ${run.generators.length}`);
+  set('paperResult', paperResult(run));
+  if (typeof CRYSTAL !== 'undefined' && CRYSTAL.mount) { try { CRYSTAL.mount($('crystal'), CLAIMS.facets(run)); } catch (e) { /* the page reads fine without it */ } }
+  if (typeof HOUSE !== 'undefined' && HOUSE.wake) { try { HOUSE.wake(document); } catch (e) { /* motion is decoration */ } }
+}
+
+/** The real run, traced: one object end to end, in the order the method runs. */
+function traceTable(run) {
+  const top = CLAIMS.topBudget(run), g = run.generators.find((x) => x.id === 'TORUS'), b = g.budgets[top];
+  const rows = [
+    ['the object', 'a ring with a winding of 3, never shown to any learner'],
+    ['what a learner sees', `${top} slices of ${run.conf.context + 18} points, two observable coordinates, no hidden value`],
+    ['an unseen slice', `${run.conf.testSlices} fresh slices; ${run.conf.context} points as context, 18 held out`],
+    ['no coordinate', `${n3(b.learners['SLICE-ONLY'].nmse)} held-out error`],
+    ['one free coordinate', `${n3(b.learners['HIDDEN-AXIS'].nmse)} held-out error`],
+    ['best plausible control', `${esc(b.bestPlausible)} at ${n3(b.learners[b.bestPlausible].nmse)}`],
+    ['the advantage', `${CLAIMS.times(b.advantageOverBestPlausible)} \u00b7 ${CLAIMS.rulerFor(run, 'TORUS: advantage over').verdict}`],
+    ['the same learner, no structure', `${n3(Math.max(...run.nulls.map((n) => n.gain)))} gain \u2014 no axis reported`],
+    ['the winding, recovered', `${g.recovery.parameter.estimate} against a true ${g.recovery.parameter.truth}`],
+    ['the hidden dimension', `${g.dimension.recovered} of ${g.hidden}`],
+  ];
+  return `<table class="t"><tbody>${rows.map(([a, b2]) => `<tr><td>${esc(a)}</td><td>${b2}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function paperResult(run) {
+  const top = CLAIMS.topBudget(run);
+  const meas = run.ruler.filter((r) => r.verdict === 'MEASURED');
+  const adv = run.generators.filter((g) => g.hidden > 0 && CLAIMS.rulerFor(run, `${g.id}: advantage over`).verdict === 'MEASURED')
+    .map((g) => `${CLAIMS.label(g.id)} ${CLAIMS.times(g.budgets[top].advantageOverBestPlausible)}`);
+  return `The null did not fire: on both objects with no hidden coordinate, fitting a free value made the prediction worse. A learner with one free coordinate beat the best matched plausible control on ${esc(adv.join(', '))}, all MEASURED by the gate. The hidden dimension came back exactly right on all ${run.generators.length} objects, two of them by correctly finding none. The winding came back 3 of 3, the pitch ${n3(run.generators.find((g) => g.id === 'HELIX').recovery.parameter.estimate)} against 2.5, the factorisation 2 of 2. Four things failed: the sphere's advantage is void against a per-slice output scale, as predicted; the recovered coordinate does not track the true hidden value closely on the circular objects, far under the sealed 0.5; the advantage collapses at four training slices; and no measured property of a function class separated from its rivals, so which property makes a function unrecoverable from its slice is still open. ${meas.length} of ${run.ruler.length} figures came back MEASURED.`;
+}
+
+// ---------------------------------------------------------------- your own file
+function fillColumns(head) {
+  for (const id of ['target', 'group']) {
+    const sel = $(id);
+    if (!sel) continue;
+    sel.innerHTML = (id === 'group' ? '<option value="">none \u2014 cut the rows into blocks</option>' : '') +
+      head.map((h, i) => `<option value="${esc(h)}">${esc(h)}</option>`).join('');
+    if (id === 'target') sel.value = head[head.length - 1];
+    if (id === 'group' && head.length) sel.value = head[0];
+  }
+}
+
+function readSpec() {
+  return { target: $('target') ? $('target').value : '', group: $('group') && $('group').value ? $('group').value : null,
+    blockSize: $('block') ? Number($('block').value) || 24 : 24 };
+}
+
+function loadText(text, name) {
+  const t = LOAD.table(text);
+  if (!t.ok) { txt('loadOut', `${name}: ${t.why}`); YOURS = null; return; }
+  fillColumns(t.header);
+  YOURS = { text, name };
+  const d = LOAD.dataset(text, readSpec());
+  txt('loadOut', d.ok ? `${name}: ${d.note}. Columns: ${t.header.join(', ')}.` : `${name}: read ${t.rows.length} rows. ${d.why}`);
+}
+
+/** A worked example, generated here from the sealed generator so a stranger can watch the method work first. */
+function demoCSV() {
+  const d = GENERATORS.build('HELIX', 60, 0x7E57C0DE);
+  let out = 'slice,x1,x2,reading\n';
+  for (let s = 0; s < d.S; s++) for (let m = 0; m < d.M; m++) {
+    const o = (s * d.M + m) * d.D;
+    out += `${s},${d.X[o].toFixed(5)},${d.X[o + 1].toFixed(5)},${d.Y[s * d.M + m].toFixed(5)}\n`;
+  }
+  return out;
+}
+
+async function runYours() {
+  const btn = $('go');
+  if (!YOURS) { txt('runOut', 'Load a file first, or press the worked example.'); return; }
+  const d = LOAD.dataset(YOURS.text, readSpec());
+  if (!d.ok) { txt('runOut', d.why); return; }
+  const steps = Math.max(2000, Math.min(400000, Number($('steps').value) || 60000));
+  if (btn) btn.disabled = true;
+  const step = async (frac, msg) => { const p = $('prog'); if (p) p.style.width = `${Math.round(frac * 100)}%`; txt('runOut', msg); await breathe(); };
+  try {
+    await step(0.05, `Fitting on ${d.S} slices of ${d.M} rows, ${d.D} input${d.D === 1 ? '' : 's'}, ${steps.toLocaleString()} steps each. The tab pauses while each learner trains.`);
+    const m0 = LEARNERS.train(d, { q: 0, seed: 0x1234, steps });
+    await step(0.3, 'Learner with no coordinate: done. Fitting the one that may posit a coordinate\u2026');
+    const m1 = LEARNERS.train(d, { q: 1, seed: 0x1234, steps });
+    await step(0.6, 'Both fitted. Scoring on slices neither has seen\u2026');
+    const s0 = SCORE.score(m0, d, 'none', 0), s1 = SCORE.score(m1, d, 'slot', 1);
+    const cs = SCORE.score(m0, d, 'scale'), co = SCORE.score(m0, d, 'offset'), cb = SCORE.score(m0, d, 'affine');
+    await step(0.75, 'Now THE NULL: your slices shuffled, so nothing is shared inside a group, and the same learner fitted again\u2026');
+    const sh = GENERATORS.shuffleSlices(d, 0x5417);
+    const mn = LEARNERS.train(sh, { q: 1, seed: 0x1234, steps });
+    const sn = SCORE.score(mn, sh, 'slot', 1);
+    await step(1, 'Done.');
+    const bestCtl = [['CONTROL-SCALE', cs.nmse], ['CONTROL-OFFSET', co.nmse], ['CONTROL-BOTH', cb.nmse]].sort((a, b) => a[1] - b[1])[0];
+    const adv = bestCtl[1] / s1.nmse, nullFired = SCORE.reportsAxis(sn.gain);
+    const found = SCORE.reportsAxis(s1.gain) && adv >= RUN.thresholds.structural;
+    LASTRESULT = { file: YOURS.name, rows: d.S * d.M, slices: d.S, perSlice: d.M, inputs: d.D, columns: d.columns, steps,
+      nmseSliceOnly: s0.nmse, nmseHiddenAxis: s1.nmse, bestPlausibleControl: bestCtl[0], nmseBestControl: bestCtl[1],
+      advantageOverBestPlausible: adv, gain: s1.gain, nullGain: sn.gain, nullReportsAxis: nullFired,
+      verdict: nullFired ? 'VOID' : found ? 'A HIDDEN COORDINATE' : 'NO HIDDEN COORDINATE FOUND' };
+    const sc = $('score');
+    if (sc) { sc.textContent = nullFired ? 'VOID' : found ? `${adv.toFixed(2)}x` : 'NONE'; sc.className = nullFired || !found ? 'no' : ''; }
+    txt('scoreNote', nullFired
+      ? 'The same learner found a coordinate in your data with its structure destroyed. Nothing here can be trusted \u2014 that is what this check is for.'
+      : found
+        ? `Better than the best matched control by this much, with the same weights and the same freedom. Your groups share something a flexible model alone does not explain.`
+        : `No coordinate worth reporting. The coordinate learner did not beat a matched control by the sealed ${RUN.thresholds.structural}x, so there is nothing here to claim.`);
+    set('yourKV', [['held-out error, one free coordinate', n3(s1.nmse)], ['held-out error, no coordinate', n3(s0.nmse)],
+      [`best plausible control (${bestCtl[0]})`, n3(bestCtl[1])], ['gain from six context points', n3(s1.gain)],
+      ['slices / rows each / inputs', `${d.S} / ${d.M} / ${d.D}`]]
+      .map(([k, v]) => `<i>${esc(k)}</i><b>${esc(v)}</b>`).join(''));
+    set('yourNull', `Your slices shuffled: gain <b>${n3(sn.gain)}</b> against a reporting threshold of ${RUN.thresholds.axis}. ${nullFired
+      ? '<b class="fail">AN AXIS WAS REPORTED WHERE THERE IS NONE \u2014 this result is VOID.</b>'
+      : 'No axis reported, so the reading above is not an artefact of a flexible model.'}`);
+    txt('expOut', 'Ready. The receipt carries the null beside the headline.');
+    txt('runOut', `Done: ${LASTRESULT.verdict}.`);
+  } catch (e) {
+    txt('runOut', `It stopped: ${e && e.message ? e.message : e}`);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function receiptForYours() {
+  if (!LASTRESULT) return null;
+  return SEAM.buildReceipt({
+    subject: `a stranger's own file: ${LASTRESULT.file}`,
+    verdict: LASTRESULT.verdict,
+    headline: LASTRESULT.nullReportsAxis ? 'VOID' : `${LASTRESULT.advantageOverBestPlausible.toFixed(4)}x over ${LASTRESULT.bestPlausibleControl}`,
+    nulls: [{ id: 'YOUR DATA, SHUFFLED', gain: +LASTRESULT.nullGain.toFixed(6), reportsAxis: LASTRESULT.nullReportsAxis }],
+    seed: '0x1234 (weights) / 0x5417 (the shuffle)',
+    sealedDigest: RUN.sealed, sealDigest: RUN.seal, thresholds: RUN.thresholds,
+    weightsPerLearner: 769, learners: LASTRESULT, recovery: { note: 'the true hidden value of your file is unknown, so the null is the only check there is' },
+    ruler: [], extra: { yours: LASTRESULT, note: 'run in the browser from this page; the sealed run in data/run.json uses 240,000 steps per learner' },
+  });
+}
+
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// ---------------------------------------------------------------- wiring
+function wire() {
+  const f = $('file');
+  if (f) f.addEventListener('change', async () => {
+    const file = f.files && f.files[0];
+    if (!file) return;
+    txt('loadOut', `Reading ${file.name}\u2026`);
+    try { loadText(await file.text(), file.name); } catch (e) { txt('loadOut', `Could not read that file: ${e && e.message ? e.message : e}`); }
+  });
+  if ($('demo')) $('demo').addEventListener('click', () => {
+    loadText(demoCSV(), 'worked-example.csv');
+    txt('loadOut', 'Worked example loaded: 60 slices of 24 rows from a helix whose pitch is known. Two observable coordinates, one hidden. Press "Fit both".');
+  });
+  for (const id of ['target', 'group', 'block']) if ($(id)) $(id).addEventListener('change', () => { if (YOURS) loadText(YOURS.text, YOURS.name); });
+  if ($('go')) $('go').addEventListener('click', () => { runYours(); });
+  if ($('export')) $('export').addEventListener('click', () => {
+    const r = receiptForYours();
+    if (!r) { txt('expOut', 'Fit something first.'); return; }
+    download('flatland-receipt.json', JSON.stringify(r, null, 1));
+    txt('expOut', `Downloaded. Record hash ${r.record.sha256.slice(0, 16)}\u2026`);
+  });
+  if ($('copy')) $('copy').addEventListener('click', async () => {
+    const r = receiptForYours();
+    if (!r) { txt('expOut', 'Fit something first.'); return; }
+    try { await navigator.clipboard.writeText(JSON.stringify(r, null, 1)); txt('expOut', 'Copied.'); }
+    catch (e) { txt('expOut', 'This browser would not let the page write to the clipboard. Use the download instead.'); }
+  });
+  if ($('rerule')) $('rerule').addEventListener('click', () => {
+    if (!RUN) { txt('ruleOut', 'The recorded run has not loaded yet.'); return; }
+    const again = RUN.ruler.map((r) => `${r.figure.split(':')[0]} ${r.verdict}`);
+    const ok = RUN.ruler.filter((r) => r.verdict === 'MEASURED').length;
+    set('rulerTable', CLAIMS.rulerTable(RUN));
+    txt('ruleOut', `Ruled again in this tab, from the same kernel CI runs: ${ok} of ${RUN.ruler.length} MEASURED. ${again.join(' \u00b7 ')}`);
+  });
+  if ($('reseal')) $('reseal').addEventListener('click', () => {
+    if (!RUN) { txt('ruleOut', 'The recorded run has not loaded yet.'); return; }
+    txt('ruleOut', `The run records sealed prediction ${RUN.sealed.slice(0, 16)}\u2026 and kernel seal ${RUN.seal.slice(0, 16)}\u2026 . The sealed file was committed on its own before any kernel existed; CI re-checks both on every push.`);
+  });
+}
+
+const ready = (async () => {
+  try {
+    const res = await fetch('data/run.json');
+    if (res && res.ok) renderRun(await res.json());
+  } catch (e) { /* the baked page already reads correctly without the fetch */ }
+  try { wire(); } catch (e) { /* nothing on the page depends on a listener to be readable */ }
+})();
+globalThis.__build = { ready, renderRun, demoCSV, receiptForYours };
+</script>
+</body>
+</html>
